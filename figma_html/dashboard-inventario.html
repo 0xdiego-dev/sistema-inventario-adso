@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inventario de productos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --primary: #2563EB; --primary-hover: #1D4ED8;
+  --primary-soft-bg: #DBEAFE; --primary-soft-text: #1E40AF;
+  --secondary: #475569; --bg: #F8FAFC; --surface: #FFFFFF;
+  --text: #0F172A; --border-input: #64748B;
+  --success-bg: #DCFCE7; --success-text: #15803D;
+  --warning-bg: #FEF3C7; --warning-text: #92400E;
+  --danger-bg: #FEE2E2; --danger-text: #B91C1C;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { display: flex; justify-content: center; font-family: 'Inter', sans-serif; font-size: 16px; line-height: 24px; color: var(--text); background: var(--bg); }
+h1, .metrics-card__value { font-family: 'Manrope', sans-serif; font-weight: 700; }
+button, input, select { font: inherit; }
+:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+
+.app-container { display: flex; flex-direction: column; gap: 24px; width: 100%; max-width: 1440px; padding: 32px 40px; }
+
+/* Botones */
+.btn { display: inline-flex; align-items: center; justify-content: center; height: 40px; padding: 0 16px; border: 1px solid transparent; border-radius: 4px; font-size: 14px; font-weight: 600; cursor: pointer; white-space: nowrap; }
+.btn-primary { background: var(--primary); border-color: var(--primary); color: var(--surface); }
+.btn-primary:hover { background: var(--primary-hover); border-color: var(--primary-hover); }
+.btn-secondary { background: var(--surface); border-color: var(--border-input); color: var(--secondary); }
+.btn-secondary:hover { background: var(--bg); }
+.btn-danger { background: var(--surface); border-color: var(--danger-text); color: var(--danger-text); }
+.btn-danger:hover { background: var(--danger-bg); }
+.btn:disabled { opacity: .5; cursor: not-allowed; }
+
+/* Marcadores de ícono e imagen */
+.icon-box, .image-placeholder { display: flex; align-items: center; justify-content: center; flex: none; border-radius: 4px; background: #E2E8F0; color: var(--secondary); font-size: 10px; font-weight: 500; }
+.icon-box { width: 40px; height: 40px; }
+.icon-box--sm { width: 32px; height: 32px; }
+.image-placeholder { width: 56px; height: 40px; }
+
+/* Encabezado */
+.inventory-header { display: flex; justify-content: space-between; align-items: center; gap: 24px; }
+.inventory-header__text { display: flex; flex-direction: column; gap: 8px; }
+.inventory-header__title { font-size: 28px; line-height: 32px; }
+.inventory-header__subtitle { font-size: 14px; color: var(--secondary); }
+
+/* Métricas */
+.metrics { display: flex; gap: 16px; }
+.metrics-card { display: flex; flex: 1; align-items: center; gap: 16px; padding: 16px 24px; background: var(--surface); border: 1px solid #E2E8F0; border-radius: 8px; }
+.metrics-card__body { display: flex; flex-direction: column; }
+.metrics-card__label { font-size: 14px; font-weight: 500; color: var(--secondary); }
+.metrics-card__value { font-size: 32px; line-height: 40px; }
+.metrics-card--low .metrics-card__value { color: var(--warning-text); }
+.metrics-card--out .metrics-card__value { color: var(--danger-text); }
+
+/* Aviso de reposición */
+.alert-banner { display: flex; align-items: center; gap: 16px; padding: 16px 24px; background: var(--warning-bg); color: var(--warning-text); border-radius: 8px; }
+.alert-banner__text { flex: 1; font-weight: 500; }
+.alert-banner .btn { background: transparent; border-color: var(--warning-text); color: var(--warning-text); }
+.alert-banner .btn:hover { background: var(--surface); }
+
+/* Búsqueda y filtros */
+.filter-bar { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; }
+.filter-bar__left, .chip-group { display: flex; gap: 16px; align-items: flex-end; }
+.chip-group { gap: 8px; }
+.form-group { display: flex; flex-direction: column; gap: 8px; }
+.form-group__label { font-size: 14px; font-weight: 600; }
+.form-group__control { height: 40px; padding: 0 16px; font-size: 14px; color: var(--text); background: var(--surface); border: 1px solid var(--border-input); border-radius: 4px; }
+.form-group__control--search { width: 360px; }
+.form-group__control--select { width: 240px; }
+.chip { height: 40px; padding: 0 16px; font-size: 14px; font-weight: 600; color: var(--secondary); background: var(--surface); border: 1px solid var(--border-input); border-radius: 4px; cursor: pointer; }
+.chip[aria-pressed="true"] { color: var(--primary-soft-text); background: var(--primary-soft-bg); border-color: var(--primary); }
+
+/* Tabla de existencias */
+.products-panel { display: flex; flex-direction: column; background: var(--surface); border: 1px solid #E2E8F0; border-radius: 8px; overflow: hidden; }
+.stock-table { display: flex; flex-direction: column; }
+.stock-table__row { display: flex; align-items: center; gap: 16px; min-height: 56px; padding: 8px 24px; border-bottom: 1px solid #E2E8F0; }
+.stock-table__row--head { min-height: 48px; background: var(--bg); }
+.stock-table__row--head .stock-table__cell { font-size: 14px; font-weight: 600; color: var(--secondary); }
+.stock-table__cell { display: flex; align-items: center; font-size: 14px; }
+.stock-table__cell--product { flex: 1; gap: 16px; min-width: 0; }
+.stock-table__cell--category { width: 192px; }
+.stock-table__cell--price, .stock-table__cell--stock, .stock-table__cell--min { justify-content: flex-end; text-align: right; font-variant-numeric: tabular-nums; }
+.stock-table__cell--price { width: 112px; }
+.stock-table__cell--stock, .stock-table__cell--min { width: 88px; }
+.stock-table__cell--status { width: 168px; }
+.stock-table__cell--actions { width: 176px; gap: 8px; justify-content: flex-end; }
+.product-info { display: flex; flex-direction: column; min-width: 0; }
+.product-info__name { font-size: 16px; font-weight: 600; }
+.product-info__sku { font-size: 14px; color: var(--secondary); }
+.stock-value { font-size: 16px; font-weight: 700; }
+.stock-value--low { color: var(--warning-text); }
+.stock-value--out { color: var(--danger-text); }
+
+/* Estados de inventario */
+.status-badge { display: inline-flex; align-items: center; gap: 8px; min-height: 24px; padding: 0 8px; border-radius: 4px; font-size: 14px; font-weight: 600; white-space: nowrap; }
+.status-badge__icon { display: flex; align-items: center; justify-content: center; width: 40px; height: 16px; border-radius: 4px; background: #E2E8F0; color: var(--secondary); font-size: 10px; font-weight: 500; }
+.status-badge--ok { background: var(--success-bg); color: var(--success-text); }
+.status-badge--low { background: var(--warning-bg); color: var(--warning-text); }
+.status-badge--out { background: var(--danger-bg); color: var(--danger-text); }
+
+/* Paginación */
+.pagination { display: flex; justify-content: space-between; align-items: center; padding: 16px 24px; }
+.pagination__info { font-size: 14px; color: var(--secondary); }
+.pagination__controls { display: flex; gap: 8px; }
+</style>
+</head>
+<body>
+<main class="app-container">
+
+  <header class="inventory-header">
+    <div class="inventory-header__text">
+      <h1 class="inventory-header__title">Inventario de productos</h1>
+      <p class="inventory-header__subtitle">Ferretería El Constructor. Actualizado hoy a las 9:30 a. m.</p>
+    </div>
+    <button class="btn btn-primary" type="button">+ Nuevo producto</button>
+  </header>
+
+  <section class="metrics" aria-label="Resumen del inventario">
+    <article class="metrics-card metrics-card--total">
+      <div class="icon-box">Ícono</div>
+      <div class="metrics-card__body"><span class="metrics-card__label">Total de productos</span><span class="metrics-card__value">48</span></div>
+    </article>
+    <article class="metrics-card metrics-card--ok">
+      <div class="icon-box">Ícono</div>
+      <div class="metrics-card__body"><span class="metrics-card__label">Disponibles</span><span class="metrics-card__value">36</span></div>
+    </article>
+    <article class="metrics-card metrics-card--low">
+      <div class="icon-box">Ícono</div>
+      <div class="metrics-card__body"><span class="metrics-card__label">Stock bajo</span><span class="metrics-card__value">9</span></div>
+    </article>
+    <article class="metrics-card metrics-card--out">
+      <div class="icon-box">Ícono</div>
+      <div class="metrics-card__body"><span class="metrics-card__label">Agotados</span><span class="metrics-card__value">3</span></div>
+    </article>
+  </section>
+
+  <div class="alert-banner" role="status">
+    <div class="icon-box icon-box--sm">Ícono</div>
+    <p class="alert-banner__text">9 productos con stock bajo y 3 agotados necesitan reposición.</p>
+    <button class="btn" type="button">Ver productos por reponer</button>
+  </div>
+
+  <section class="filter-bar" aria-label="Búsqueda y filtros">
+    <div class="filter-bar__left">
+      <div class="form-group">
+        <label class="form-group__label" for="buscar">Buscar producto</label>
+        <input class="form-group__control form-group__control--search" id="buscar" type="search" placeholder="Nombre o código SKU">
+      </div>
+      <div class="form-group">
+        <label class="form-group__label" for="categoria">Categoría</label>
+        <select class="form-group__control form-group__control--select" id="categoria">
+          <option>Todas las categorías</option>
+          <option>Abrasivos</option>
+          <option>Eléctricos</option>
+          <option>Fijaciones</option>
+          <option>Herramientas eléctricas</option>
+          <option>Herramientas manuales</option>
+          <option>Materiales de construcción</option>
+          <option>Medición</option>
+          <option>Pinturas</option>
+          <option>Seguridad industrial</option>
+        </select>
+      </div>
+    </div>
+    <div class="form-group">
+      <span class="form-group__label" id="estado-label">Estado</span>
+      <div class="chip-group" role="group" aria-labelledby="estado-label">
+        <button class="chip" type="button" aria-pressed="true">Todos (48)</button>
+        <button class="chip" type="button" aria-pressed="false">Disponible (36)</button>
+        <button class="chip" type="button" aria-pressed="false">Stock bajo (9)</button>
+        <button class="chip" type="button" aria-pressed="false">Agotado (3)</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="products-panel">
+    <div class="stock-table" role="table" aria-label="Listado de productos">
+
+      <div class="stock-table__row stock-table__row--head" role="row">
+        <div class="stock-table__cell stock-table__cell--product" role="columnheader">Producto</div>
+        <div class="stock-table__cell stock-table__cell--category" role="columnheader">Categoría</div>
+        <div class="stock-table__cell stock-table__cell--price" role="columnheader">Precio</div>
+        <div class="stock-table__cell stock-table__cell--stock" role="columnheader">Stock</div>
+        <div class="stock-table__cell stock-table__cell--min" role="columnheader">Stock mín.</div>
+        <div class="stock-table__cell stock-table__cell--status" role="columnheader">Estado</div>
+        <div class="stock-table__cell stock-table__cell--actions" role="columnheader">Acciones</div>
+      </div>
+
+      <div class="stock-table__row" role="row">
+        <div class="stock-table__cell stock-table__cell--product" role="cell"><div class="image-placeholder">Img</div><div class="product-info"><span class="product-info__name">Martillo de carpintero 16 oz</span><span class="product-info__sku">HER-0027</span></div></div>
+        <div class="stock-table__cell stock-table__cell--category" role="cell">Herramientas manuales</div>
+        <div class="stock-table__cell stock-table__cell--price" role="cell">$34.500</div>
+        <div class="stock-table__cell stock-table__cell--stock" role="cell"><span class="stock-value stock-value--low">3</span></div>
+        <div class="stock-table__cell stock-table__cell--min" role="cell">10</div>
+        <div class="stock-table__cell stock-table__cell--status" role="cell"><span class="status-badge status-badge--low"><span class="status-badge__icon">Ícono</span>Stock bajo</span></div>
+        <div class="stock-table__cell stock-table__cell--actions" role="cell"><button class="btn btn-secondary" type="button" aria-label="Editar Martillo de carpintero 16 oz">Editar</button><button class="btn btn-danger" type="button" aria-label="Eliminar Martillo de carpintero 16 oz">Eliminar</button></div>
+      </div>
+
+      <div class="stock-table__row" role="row">
+        <div class="stock-table__cell stock-table__cell--product" role="cell"><div class="image-placeholder">Img</div><div class="product-info"><span class="product-info__name">Cemento gris 50 kg</span><span class="product-info__sku">MAT-0101</span></div></div>
+        <div class="stock-table__cell stock-table__cell--category" role="cell">Materiales de construcción</div>
+        <div class="stock-table__cell stock-table__cell--price" role="cell">$32.800</div>
+        <div class="stock-table__cell stock-table__cell--stock" role="cell"><span class="stock-value stock-value--out">0</span></div>
+        <div class="stock-table__cell stock-table__cell--min" role="cell">20</div>
+        <div class="stock-table__cell stock-table__cell--status" role="cell"><span class="status-badge status-badge--out"><span class="status-badge__icon">Ícono</span>Agotado</span></div>
+        <div class="stock-table__cell stock-table__cell--actions" role="cell"><button class="btn btn-secondary" type="button" aria-label="Editar Cemento gris 50 kg">Editar</button><button class="btn btn-danger" type="button" aria-label="Eliminar Cemento gris 50 kg">Eliminar</button></div>
+      </div>
+
+      <div class="stock-table__row" role="row">
+        <div class="stock-table__cell stock-table__cell--product" role="cell"><div class="image-placeholder">Img</div><div class="product-info"><span class="product-info__name">Pintura vinilo blanco 1 galón</span><span class="product-info__sku">PIN-0007</span></div></div>
+        <div class="stock-table__cell stock-table__cell--category" role="cell">Pinturas</div>
+        <div class="stock-table__cell stock-table__cell--price" role="cell">$74.900</div>
+        <div class="stock-table__cell stock-table__cell--stock" role="cell"><span class="stock-value stock-value--low">4</span></div>
+        <div class="stock-table__cell stock-table__cell--min" role="cell">12</div>
+        <div class="stock-table__cell stock-table__cell--status" role="cell"><span class="status-badge status-badge--low"><span class="status-badge__icon">Ícono</span>Stock bajo</span></div>
+        <div class="stock-table__cell stock-table__cell--actions" role="cell"><button class="btn btn-secondary" type="button" aria-label="Editar Pintura vinilo blanco 1 galón">Editar</button><button class="btn btn-danger" type="button" aria-label="Eliminar Pintura vinilo blanco 1 galón">Eliminar</button></div>
+      </div>
+
+      <div class="stock-table__row" role="row">
+        <div class="stock-table__cell stock-table__cell--product" role="cell"><div class="image-placeholder">Img</div><div class="product-info"><span class="product-info__name">Disco de corte 4 1/2"</span><span class="product-info__sku">ABR-0022</span></div></div>
+        <div class="stock-table__cell stock-table__cell--category" role="cell">Abrasivos</div>
+        <div class="stock-table__cell stock-table__cell--price" role="cell">$6.300</div>
+        <div class="stock-table__cell stock-table__cell--stock" role="cell"><span class="stock-value stock-value--out">0</span></div>
+        <div class="stock-table__cell stock-table__cell--min" role="cell">30</div>
+        <div class="stock-table__cell stock-table__cell--status" role="cell"><span class="status-badge status-badge--out"><span class="status-badge__icon">Ícono</span>Agotado</span></div>
+        <div class="stock-table__cell stock-table__cell--actions" role="cell"><button class="btn btn-secondary" type="button" aria-label="Editar Disco de corte 4 1/2 pulgadas">Editar</button><button class="btn btn-danger" type="button" aria-label="Eliminar Disco de corte 4 1/2 pulgadas">Eliminar</button></div>
+      </div>
+
+      <div class="stock-table__row" role="row">
+        <div class="stock-table__cell stock-table__cell--product" role="cell"><div class="image-placeholder">Img</div><div class="product-info"><span class="product-info__name">Tornillo drywall 1" (caja x100)</span><span class="product-info__sku">FIJ-0045</span></div></div>
+        <div class="stock-table__cell stock-table__cell--category" role="cell">Fijaciones</div>
+        <div class="stock-table__cell stock-table__cell--price" role="cell">$9.700</div>
+        <div class="stock-table__cell stock-table__cell--stock" role="cell"><span class="stock-value stock-value--low">8</span></div>
+        <div class="stock-table__cell stock-table__cell--min" role="cell">25</div>
+        <div class="stock-table__cell stock-table__cell--status" role="cell"><span class="status-badge status-badge--low"><span class="status-badge__icon">Ícono</span>Stock bajo</span></div>
+        <div class="stock-table__cell stock-table__cell--actions" role="cell"><button class="btn btn-secondary" type="button" aria-label="Editar Tornillo drywall 1 pulgada">Editar</button><button class="btn btn-danger" type="button" aria-label="Eliminar Tornillo drywall 1 pulgada">Eliminar</button></div>
+      </div>
+
+      <div class="stock-table__row" role="row">
+        <div class="stock-table__cell stock-table__cell--product" role="cell"><div class="image-placeholder">Img</div><div class="product-info"><span class="product-info__name">Llave inglesa 10"</span><span class="product-info__sku">HER-0033</span></div></div>
+        <div class="stock-table__cell stock-table__cell--category" role="cell">Herramientas manuales</div>
+        <div class="stock-table__cell stock-table__cell--price" role="cell">$42.600</div>
+        <div class="stock-table__cell stock-table__cell--stock" role="cell"><span class="stock-value stock-value--low">5</span></div>
+        <div class="stock-table__cell stock-table__cell--min" role="cell">8</div>
+        <div class="stock-table__cell stock-table__cell--status" role="cell"><span class="status-badge status-badge--low"><span class="status-badge__icon">Ícono</span>Stock bajo</span></div>
+        <div class="stock-table__cell stock-table__cell--actions" role="cell"><button class="btn btn-secondary" type="button" aria-label="Editar Llave inglesa 10 pulgadas">Editar</button><button class="btn btn-danger" type="button" aria-label="Eliminar Llave inglesa 10 pulgadas">Eliminar</button></div>
+      </div>
+
+      <div class="stock-table__row" role="row">
+        <div class="stock-table__cell stock-table__cell--product" role="cell"><div class="image-placeholder">Img</div><div class="product-info"><span class="product-info__name">Taladro percutor 13 mm</span><span class="product-info__sku">HER-0012</span></div></div>
+        <div class="stock-table__cell stock-table__cell--category" role="cell">Herramientas eléctricas</div>
+        <div class="stock-table__cell stock-table__cell--price" role="cell">$289.900</div>
+        <div class="stock-table__cell stock-table__cell--stock" role="cell"><span class="stock-value">14</span></div>
+        <div class="stock-table__cell stock-table__cell--min" role="cell">5</div>
+        <div class="stock-table__cell stock-table__cell--status" role="cell"><span class="status-badge status-badge--ok"><span class="status-badge__icon">Ícono</span>Disponible</span></div>
+        <div class="stock-table__cell stock-table__cell--actions" role="cell"><button class="btn btn-secondary" type="button" aria-label="Editar Taladro percutor 13 mm">Editar</button><button class="btn btn-danger" type="button" aria-label="Eliminar Taladro percutor 13 mm">Eliminar</button></div>
+      </div>
+
+      <div class="stock-table__row" role="row">
+        <div class="stock-table__cell stock-table__cell--product" role="cell"><div class="image-placeholder">Img</div><div class="product-info"><span class="product-info__name">Cinta métrica 5 m</span><span class="product-info__sku">MED-0003</span></div></div>
+        <div class="stock-table__cell stock-table__cell--category" role="cell">Medición</div>
+        <div class="stock-table__cell stock-table__cell--price" role="cell">$18.900</div>
+        <div class="stock-table__cell stock-table__cell--stock" role="cell"><span class="stock-value">42</span></div>
+        <div class="stock-table__cell stock-table__cell--min" role="cell">15</div>
+        <div class="stock-table__cell stock-table__cell--status" role="cell"><span class="status-badge status-badge--ok"><span class="status-badge__icon">Ícono</span>Disponible</span></div>
+        <div class="stock-table__cell stock-table__cell--actions" role="cell"><button class="btn btn-secondary" type="button" aria-label="Editar Cinta métrica 5 m">Editar</button><button class="btn btn-danger" type="button" aria-label="Eliminar Cinta métrica 5 m">Eliminar</button></div>
+      </div>
+
+      <div class="stock-table__row" role="row">
+        <div class="stock-table__cell stock-table__cell--product" role="cell"><div class="image-placeholder">Img</div><div class="product-info"><span class="product-info__name">Guantes de seguridad</span><span class="product-info__sku">SEG-0018</span></div></div>
+        <div class="stock-table__cell stock-table__cell--category" role="cell">Seguridad industrial</div>
+        <div class="stock-table__cell stock-table__cell--price" role="cell">$12.400</div>
+        <div class="stock-table__cell stock-table__cell--stock" role="cell"><span class="stock-value">60</span></div>
+        <div class="stock-table__cell stock-table__cell--min" role="cell">20</div>
+        <div class="stock-table__cell stock-table__cell--status" role="cell"><span class="status-badge status-badge--ok"><span class="status-badge__icon">Ícono</span>Disponible</span></div>
+        <div class="stock-table__cell stock-table__cell--actions" role="cell"><button class="btn btn-secondary" type="button" aria-label="Editar Guantes de seguridad">Editar</button><button class="btn btn-danger" type="button" aria-label="Eliminar Guantes de seguridad">Eliminar</button></div>
+      </div>
+
+      <div class="stock-table__row" role="row">
+        <div class="stock-table__cell stock-table__cell--product" role="cell"><div class="image-placeholder">Img</div><div class="product-info"><span class="product-info__name">Cable calibre 12 (rollo 100 m)</span><span class="product-info__sku">ELE-0031</span></div></div>
+        <div class="stock-table__cell stock-table__cell--category" role="cell">Eléctricos</div>
+        <div class="stock-table__cell stock-table__cell--price" role="cell">$185.000</div>
+        <div class="stock-table__cell stock-table__cell--stock" role="cell"><span class="stock-value">19</span></div>
+        <div class="stock-table__cell stock-table__cell--min" role="cell">6</div>
+        <div class="stock-table__cell stock-table__cell--status" role="cell"><span class="status-badge status-badge--ok"><span class="status-badge__icon">Ícono</span>Disponible</span></div>
+        <div class="stock-table__cell stock-table__cell--actions" role="cell"><button class="btn btn-secondary" type="button" aria-label="Editar Cable calibre 12 rollo 100 m">Editar</button><button class="btn btn-danger" type="button" aria-label="Eliminar Cable calibre 12 rollo 100 m">Eliminar</button></div>
+      </div>
+
+    </div>
+
+    <div class="pagination">
+      <span class="pagination__info">Mostrando 1–10 de 48 productos</span>
+      <div class="pagination__controls">
+        <button class="btn btn-secondary" type="button" disabled>Anterior</button>
+        <button class="btn btn-primary" type="button" aria-current="page">1</button>
+        <button class="btn btn-secondary" type="button">2</button>
+        <button class="btn btn-secondary" type="button">3</button>
+        <button class="btn btn-secondary" type="button">4</button>
+        <button class="btn btn-secondary" type="button">5</button>
+        <button class="btn btn-secondary" type="button">Siguiente</button>
+      </div>
+    </div>
+  </section>
+
+</main>
+</body>
+</html>

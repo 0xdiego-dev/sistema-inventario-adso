@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eliminar producto</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --primary: #2563EB; --primary-hover: #1D4ED8;
+  --primary-soft-bg: #DBEAFE; --primary-soft-text: #1E40AF;
+  --secondary: #475569; --bg: #F8FAFC; --surface: #FFFFFF;
+  --text: #0F172A; --border-input: #64748B;
+  --success-bg: #DCFCE7; --success-text: #15803D;
+  --warning-bg: #FEF3C7; --warning-text: #92400E;
+  --danger-bg: #FEE2E2; --danger-text: #B91C1C;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Inter', sans-serif; font-size: 16px; line-height: 24px; color: var(--text); background: var(--bg); }
+h2 { font-family: 'Manrope', sans-serif; font-weight: 700; }
+button { font: inherit; }
+:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+
+/* Capa oscura a pantalla completa */
+.modal-overlay { display: flex; justify-content: center; align-items: center; width: 100%; min-height: 100vh; padding: 24px; background: rgba(15, 23, 42, .5); }
+
+/* Modal */
+.modal { display: flex; flex-direction: column; gap: 24px; width: 100%; max-width: 480px; padding: 32px; background: var(--surface); border: 1px solid #E2E8F0; border-radius: 8px; }
+.modal-header { display: flex; align-items: center; gap: 16px; }
+.modal-header__icon { display: flex; justify-content: center; align-items: center; flex: none; width: 48px; height: 48px; border-radius: 50%; background: var(--danger-bg); color: var(--danger-text); font-family: 'Manrope', sans-serif; font-size: 24px; font-weight: 700; }
+.modal-header__title { font-size: 20px; line-height: 24px; }
+.modal-body { font-size: 16px; color: var(--secondary); }
+.modal-body strong { font-weight: 600; color: var(--text); }
+.modal-actions { display: flex; justify-content: flex-end; align-items: center; gap: 16px; }
+
+/* Botones */
+.btn { display: inline-flex; justify-content: center; align-items: center; height: 40px; padding: 0 24px; border: 1px solid transparent; border-radius: 4px; font-size: 14px; font-weight: 600; cursor: pointer; white-space: nowrap; }
+.btn-secondary { background: var(--surface); border-color: var(--border-input); color: var(--text); }
+.btn-secondary:hover { background: var(--bg); }
+.btn-danger { background: var(--danger-text); border-color: var(--danger-text); color: var(--surface); }
+.btn-danger:hover { filter: brightness(.92); }
+</style>
+</head>
+<body>
+  <div class="modal-overlay">
+    <div class="modal" role="alertdialog" aria-modal="true" aria-labelledby="modal-titulo" aria-describedby="modal-mensaje">
+      <div class="modal-header">
+        <div class="modal-header__icon" aria-hidden="true">!</div>
+        <h2 class="modal-header__title" id="modal-titulo">Eliminar producto</h2>
+      </div>
+      <p class="modal-body" id="modal-mensaje">¿Estás seguro de que deseas eliminar el producto <strong>Martillo de carpintero 16 oz</strong>? Esta acción no se puede deshacer.</p>
+      <div class="modal-actions">
+        <button class="btn btn-secondary" type="button" autofocus>Cancelar</button>
+        <button class="btn btn-danger" type="button">Eliminar</button>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

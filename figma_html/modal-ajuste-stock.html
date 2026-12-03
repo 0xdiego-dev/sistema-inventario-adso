@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ajustar existencias</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --primary: #2563EB; --primary-hover: #1D4ED8;
+  --primary-soft-bg: #DBEAFE; --primary-soft-text: #1E40AF;
+  --secondary: #475569; --bg: #F8FAFC; --surface: #FFFFFF;
+  --text: #0F172A; --border-input: #64748B;
+  --success-bg: #DCFCE7; --success-text: #15803D;
+  --warning-bg: #FEF3C7; --warning-text: #92400E;
+  --danger-bg: #FEE2E2; --danger-text: #B91C1C;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Inter', sans-serif; font-size: 16px; line-height: 24px; color: var(--text); background: var(--bg); }
+h2, .stock-current__value { font-family: 'Manrope', sans-serif; font-weight: 700; }
+button, input, select { font: inherit; }
+:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+
+/* Capa oscura a pantalla completa */
+.modal-overlay { display: flex; justify-content: center; align-items: center; width: 100%; min-height: 100vh; padding: 24px; background: rgba(15, 23, 42, .5); }
+
+/* Modal */
+.modal { display: flex; flex-direction: column; gap: 24px; width: 100%; max-width: 480px; padding: 24px; background: var(--surface); border: 1px solid #E2E8F0; border-radius: 8px; }
+.modal-header { display: flex; flex-direction: column; gap: 8px; }
+.modal-header__title { font-size: 20px; line-height: 24px; }
+.modal-header__product { display: flex; flex-direction: column; }
+.modal-header__name { font-size: 16px; font-weight: 600; }
+.modal-header__sku { font-size: 14px; color: var(--secondary); }
+.modal-body { display: flex; flex-direction: column; gap: 16px; }
+.modal-actions { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+
+/* Stock actual */
+.stock-current { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 16px; background: var(--bg); border: 1px solid #E2E8F0; border-radius: 4px; }
+.stock-current__label { font-size: 14px; font-weight: 500; color: var(--secondary); }
+.stock-current__value { font-size: 20px; line-height: 24px; font-variant-numeric: tabular-nums; }
+
+/* Campos */
+.form-group { display: flex; flex-direction: column; gap: 8px; }
+.form-label { font-size: 14px; font-weight: 600; }
+.form-label__required { color: var(--danger-text); }
+.form-label__optional { font-weight: 400; color: var(--secondary); }
+.form-input { width: 100%; height: 40px; padding: 0 16px; font-size: 14px; color: var(--text); background: var(--surface); border: 1px solid var(--border-input); border-radius: 4px; }
+.form-input:focus { border-color: var(--primary); }
+.form-input::placeholder { color: var(--secondary); opacity: 1; }
+.form-help { font-size: 14px; line-height: 16px; color: var(--secondary); }
+
+/* Botones */
+.btn { display: inline-flex; justify-content: center; align-items: center; height: 40px; padding: 0 24px; border: 1px solid transparent; border-radius: 4px; font-size: 14px; font-weight: 600; cursor: pointer; white-space: nowrap; }
+.btn-secondary { background: var(--surface); border-color: var(--border-input); color: var(--text); }
+.btn-secondary:hover { background: var(--bg); }
+.btn-primary { background: var(--primary); border-color: var(--primary); color: var(--surface); }
+.btn-primary:hover { background: var(--primary-hover); border-color: var(--primary-hover); }
+</style>
+</head>
+<body>
+  <div class="modal-overlay">
+    <form class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-titulo" novalidate>
+
+      <div class="modal-header">
+        <h2 class="modal-header__title" id="modal-titulo">Ajustar existencias</h2>
+        <div class="modal-header__product">
+          <span class="modal-header__name">Martillo de carpintero 16 oz</span>
+          <span class="modal-header__sku">SKU HER-0027</span>
+        </div>
+      </div>
+
+      <div class="modal-body">
+        <div class="stock-current" aria-live="polite">
+          <span class="stock-current__label">Stock actual</span>
+          <span class="stock-current__value">3 unidades</span>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="tipo-movimiento">Tipo de movimiento <span class="form-label__required" aria-hidden="true">*</span></label>
+          <select class="form-input" id="tipo-movimiento" name="tipo_movimiento" required aria-required="true">
+            <option selected>Entrada (Compra)</option>
+            <option>Salida (Merma/Dañado)</option>
+            <option>Ajuste manual</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="cantidad">Cantidad <span class="form-label__required" aria-hidden="true">*</span></label>
+          <input class="form-input" id="cantidad" name="cantidad" type="number" inputmode="numeric" min="1" step="1" value="10" required aria-required="true" aria-describedby="cantidad-ayuda" autofocus>
+          <span class="form-help" id="cantidad-ayuda">Unidades que entran o salen del inventario</span>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="nota">Nota / Referencia <span class="form-label__optional">(opcional)</span></label>
+          <input class="form-input" id="nota" name="nota" type="text" maxlength="80" placeholder="Número de factura o motivo del ajuste">
+        </div>
+      </div>
+
+      <div class="modal-actions">
+        <button class="btn btn-secondary" type="button">Cancelar</button>
+        <button class="btn btn-primary" type="submit">Confirmar ajuste</button>
+      </div>
+
+    </form>
+  </div>
+</body>
+</html>
