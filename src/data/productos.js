@@ -288,3 +288,7 @@ export const MOVIMIENTOS_INICIALES = [
     motivo: 'Venta cuadrilla de obra',
   },
 ]
+
+export const CATEGORIAS_PRODUCTO = CATEGORIAS
+export const productosIniciales = PRODUCTOS_INICIALES
+export const movimientosIniciales = MOVIMIENTOS_INICIALES
