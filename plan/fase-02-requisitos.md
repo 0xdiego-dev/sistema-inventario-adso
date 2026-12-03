@@ -16,7 +16,7 @@ Antes de redactar los requisitos funcionales se contrastaron los campos visibles
 | Prototipo HTML (`figma_html/`) | Campos / Controles observados en HTML | Adaptación / Complemento para React (13 componentes) |
 | :--- | :--- | :--- |
 | `dashboard-inventario.html` | `Producto` (nombre + SKU), `Categoría`, `Precio` (COP), `Stock`, `Stock mín.`, `Estado` (`Disponible`, `Stock bajo`, `Agotado`), `Acciones` (`Editar`, `Eliminar`). 4 tarjetas KPI (`Total de productos`, `Disponibles`, `Stock bajo`, `Agotados`), banner de reposición, buscador, selector de 9 categorías, 4 chips de estado y paginación. | Se añade columna/cálculo de **Valor total** (`precio * stockActual`) en `ProductoTabla.jsx`, botones de **ajuste rápido (`-1` / `+1`)** y botón para abrir `ModalAjusteStock.jsx`, botón **Restaurar datos de ejemplo** en `Inicio.jsx` / `Hero.jsx`, y cálculo dinámico en vivo con `.filter()` y `.reduce()`. |
-| `formulario-producto.html` | `Nombre del producto *` (`nombre`), `Código / SKU *` (`sku`), `Categoría *` (`categoria`, 9 opciones), `Descripción` (`descripcion`, opcional), `Cantidad disponible *` (`stockActual`), `Stock mínimo *` (`stockMinimo`), `Unidad de medida` (`unidad`), `Precio de compra` (`precioCompra`, opcional, `$`), `Precio de venta *` (`precio`, `$`). | `ProductoForm.jsx` opera como **formulario modal controlado** (reutilizable para crear y editar) validando campos obligatorios, **unicidad de SKU** (insensible a mayúsculas/espacios, excluyendo el ítem en edición), precios `>= 0` y cantidades enteras `>= 0`. |
+| `formulario-producto.html` | `Nombre del producto *` (`nombre`), `Código / SKU *` (`sku`), `Categoría *` (`categoria`, 9 opciones), `Descripción` (`descripcion`, opcional), `Cantidad disponible *` (`stockActual`), `Stock mínimo *` (`stockMinimo`), `Unidad de medida` (`unidad`), `Precio de compra` (`precioCompra`, opcional, `$`), `Precio de venta *` (`precioUnitario`, `$`). | `ProductoForm.jsx` opera como **formulario modal controlado** (reutilizable para crear y editar), cuyo estado y validaciones administra `App.jsx`, validando campos obligatorios, **unicidad de SKU** (insensible a mayúsculas/espacios, excluyendo el ítem en edición), precios `>= 0` y cantidades enteras `>= 0`. |
 | `modal-ajuste-stock.html` | Muestra `nombre`, `sku`, `Stock actual`, `Tipo de movimiento *` (`Entrada (Compra)`, `Salida (Merma/Dañado)`, `Ajuste manual`), `Cantidad *` (`min="1"`), `Nota / Referencia` (`motivo`, opcional, máx. 80 caracteres). | `ModalAjusteStock.jsx` impide cualquier salida o ajuste que deje `stockNuevo < 0`, actualiza el producto en `App.jsx` y agrega el registro correspondiente al arreglo de movimientos de `Kardex.jsx`. |
 | `modal-eliminar-producto.html` | Diálogo `role="alertdialog"`, ícono `!`, texto de confirmación irreversible con nombre en negrita, botones `Cancelar` y `Eliminar`. | `ModalEliminarProducto.jsx` recibe el producto seleccionado por `props` y ejecuta la eliminación inmutable vía `.filter()` en `App.jsx`. |
 | `kardex-movimientos.html` | Filtros (`Buscar` por producto/SKU/responsable, `Fecha`, `Tipo de movimiento`: `Todos`, `Entradas`, `Salidas`, `Ajustes/Mermas`), tabla de 6 columnas (`Fecha y hora`, `Producto`, `Tipo`, `Cantidad`, `Responsable`, `Stock final`), badges `+ Entrada`, `Salida`, `- Merma`. | `Kardex.jsx` consume el arreglo de movimientos almacenado en `useState` de `App.jsx` usando la estructura normalizada `{ id, fecha, sku, productoNombre, tipo, cantidad, stockAnterior, stockNuevo, motivo }` (y responsable opcional por defecto `"Administrador"`). |
@@ -58,9 +58,9 @@ Antes de redactar los requisitos funcionales se contrastaron los campos visibles
 
 **Criterios de aceptación:**
 1. Al pulsar `+ Nuevo producto` o `Editar` en una fila, `App.jsx` abre `ProductoForm.jsx` en modo modal controlado (cerrable con `Cancelar` o botón de cierre).
-2. Todos los inputs están controlados por `useState`: `nombre`, `sku`, `categoria`, `descripcion`, `stockActual`, `stockMinimo`, `unidad`, `precioCompra`, `precio`.
+2. Todos los inputs reciben su valor y eventos por `props`; `App.jsx` mantiene con `useState` los campos `nombre`, `sku`, `categoria`, `descripcion`, `stockActual`, `stockMinimo`, `unidad`, `precioCompra` y `precioUnitario`.
 3. Validaciones obligatorias antes de guardar:
-   - `nombre`, `sku`, `categoria`, `stockActual`, `stockMinimo` y `precio` son obligatorios.
+   - `nombre`, `sku`, `categoria`, `stockActual`, `stockMinimo` y `precioUnitario` son obligatorios.
    - El `sku` debe ser único en el catálogo (comparación normalizada `trim().toUpperCase()`, permitiendo conservar su propio SKU al editar).
    - `stockActual >= 0`, `stockMinimo >= 0`, `precio >= 0` y `precioCompra >= 0` (si se diligencia).
 4. Cuando hay errores, se muestran mensajes descriptivos bajo cada campo inválido con atributos de accesibilidad (`aria-invalid="true"`, `role="alert"`).
@@ -126,10 +126,10 @@ Si p.stockActual > p.stockMinimo            -> estado = "Disponible"
 
 ### 3.2 Fórmula de Valorización por Ítem e Inventario
 ```text
-valorTotalItem(p) = Number(p.precio) * Number(p.stockActual)
+valorTotalItem(p) = Number(p.precioUnitario) * Number(p.stockActual)
 
 valorTotalInventario = productos.reduce(
-  (acum, p) => acum + Number(p.precio) * Number(p.stockActual),
+  (acum, p) => acum + Number(p.precioUnitario) * Number(p.stockActual),
   0
 )
 ```
