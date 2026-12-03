@@ -28,3 +28,12 @@ Ejecutar pruebas funcionales, visuales, de accesibilidad y de cumplimiento estri
 
 ## 5. Criterios de Salida y Relevo
 - Cero defectos críticos/altos y cumplimiento certificado de reglas de clase para pasar a la **Fase 7**.
+
+---
+
+## Checklist de Subida a Figma
+*(Página destino en Figma: **`06 - QA Visual y Estados`**)*
+
+- [ ] Subir capturas/frames de estados borde: tabla vacía, error de validación en `ProductoForm`, stock bajo y agotado.
+- [ ] Subir evidencia de foco visible (`:focus-visible`) y contraste WCAG en badges y botones.
+- [ ] Registrar comparación lado a lado entre `figma_html/` y la aplicación React final.

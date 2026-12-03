@@ -25,3 +25,12 @@ Preparar la documentación operativa final (`README.md`), verificar el empaqueta
 
 ## 5. Criterios de Salida y Relevo
 - Proyecto 6 100 % completado, verificado y listo para presentación ante la Instructora Paula Abad (ADSO Ficha 3310115 — SENA CDMC).
+
+---
+
+## Checklist de Subida a Figma
+*(Página destino en Figma: **`07 - Sustentación y Backlog`**)*
+
+- [ ] Subir láminas de resumen ejecutivo del Proyecto 6 para sustentación ante la Instructora Paula Abad.
+- [ ] Incluir capturas finales del sistema funcionando y resumen de cumplimiento de reglas de clase.
+- [ ] Documentar backlog de evolución futura (persistencia, reportes CSV reales, multi-bodega).

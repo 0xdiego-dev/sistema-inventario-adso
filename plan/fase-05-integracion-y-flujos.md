@@ -30,3 +30,12 @@ Conectar de extremo a extremo todos los flujos de negocio en `App.jsx` para que 
 
 ## 5. Criterios de Salida y Relevo
 - Todos los flujos de usuario funcionan sin errores en consola y están listos para auditoría y pruebas en la **Fase 6**.
+
+---
+
+## Checklist de Subida a Figma
+*(Página destino en Figma: **`05 - Prototipo Interactivo`**)*
+
+- [ ] Conectar prototipo navegable entre `Inicio`, `Alertas` y `Kardex` desde `Navbar` y banner de reposición.
+- [ ] Conectar flujos modales: `+ Nuevo producto` / `Editar` -> `ProductoForm`, `Ajustar` -> `ModalAjusteStock`, `Eliminar` -> `ModalEliminarProducto`.
+- [ ] Validar consistencia visual de los estados actualizados tras cada interacción.

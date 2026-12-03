@@ -29,3 +29,12 @@ Inicializar el proyecto Vite + React en JavaScript puro dentro de `sistema_inven
 
 ## 5. Criterios de Salida y Relevo
 - Proyecto compila sin errores ni advertencias y está listo para implementar la UI y lógica de los componentes en la **Fase 4**.
+
+---
+
+## Checklist de Subida a Figma
+*(Página destino en Figma: **`03 - Wireframes y Estructura`**)*
+
+- [ ] Subir wireframe estructural de `Inicio` (`Navbar`, `Hero`, 4 KPIs, `BuscadorFiltro`, `ProductoTabla`, `Footer`).
+- [ ] Subir wireframe de `Alertas` (`AlertaItem`), `Kardex`, `ProductoForm` (modal) y modales de ajuste/eliminación.
+- [ ] Verificar grillas responsivas (1440px desktop / tablet / móvil) alineadas a Tailwind CSS.

@@ -11,7 +11,7 @@
 ## Tablero Maestro de Fases (SDLC)
 
 - [x] **Fase 1: Ideación y Product Discovery** — [`plan/fase-01-discovery.md`](./plan/fase-01-discovery.md)
-- [ ] **Fase 2: Diseño y Arquitectura de Componentes** — [`plan/fase-02-diseno-y-arquitectura.md`](./plan/fase-02-diseno-y-arquitectura.md)
+- [x] **Fase 2: Ingeniería de Requisitos y Regla Figma** — [`plan/fase-02-requisitos.md`](./plan/fase-02-requisitos.md)
 - [ ] **Fase 3: Setup del Entorno y Scaffold Base** — [`plan/fase-03-setup-y-scaffold.md`](./plan/fase-03-setup-y-scaffold.md)
 - [ ] **Fase 4: Implementación Core (Componentes y Estado en `App.jsx`)** — [`plan/fase-04-implementacion-core.md`](./plan/fase-04-implementacion-core.md)
 - [ ] **Fase 5: Integración de Flujos (CRUD, Alertas, Kardex y Modales)** — [`plan/fase-05-integracion-y-flujos.md`](./plan/fase-05-integracion-y-flujos.md)
@@ -57,8 +57,25 @@ Mapeo completo entre los 5 prototipos HTML auditados en `figma_html/` y la arqui
 
 ---
 
+## 5. Entregables Obligatorios en Figma por Fase
+
+Cada fase del proyecto debe mantener sincronizada su página correspondiente dentro del archivo maestro de Figma para trazabilidad visual y sustentación ante la Instructora Paula Abad:
+
+| Fase | Página en Figma | Entregable visual obligatorio |
+| :--- | :--- | :--- |
+| **Fase 1** | `01 - Discovery y Flujo` | Mapa de dolores del negocio (*Ferretería El Constructor*), flujo de usuario general y auditoría de los 5 HTML base. |
+| **Fase 2** | `02 - Requisitos y Arquitectura Info` | Mapa de historias de usuario (HU-01 a HU-06), arquitectura de información (13 componentes), reglas de estado/KPIs y diccionario de campos. |
+| **Fase 3** | `03 - Wireframes y Estructura` | Wireframes de baja/media fidelidad para `Inicio`, `Alertas`, `Kardex`, `ProductoForm` y modales, validando jerarquía y grid Tailwind. |
+| **Fase 4** | `04 - UI Kit y Design System` | Tokens de color (`#2563EB`, `#F8FAFC`, semánticos), tipografías (`Manrope` e `Inter`), badges, botones, inputs y librería de íconos `lucide-react`. |
+| **Fase 5** | `05 - Prototipo Interactivo` | Flujos navegables completos: CRUD de productos, ajuste rápido (`-1`/`+1`), modal de ajuste de stock -> Kardex y modal de eliminación. |
+| **Fase 6** | `06 - QA Visual y Estados` | Capturas/frames de estados borde (vacío, error de validación, stock bajo, agotado), responsive desktop/móvil y checklist de accesibilidad. |
+| **Fase 7** | `07 - Sustentación y Backlog` | Presentación ejecutiva de cierre, métricas del proyecto, demo guiada y backlog de mejoras futuras (Phase 2+). |
+
+---
+
 ## Bitácora de Relevo (OpenCode <-> Antigravity)
 
 | Fecha | Agente | Fase | Estado | Resumen de lo realizado y siguiente paso |
 | :--- | :--- | :--- | :--- | :--- |
-| 2026-12-03 | Antigravity | Fase 1 (`Ideacion_y_Product_Discovery`) | Completada (`[x]`) | Se inspeccionó `sistema_inventario/`, se descomprimió `files.zip` en `figma_html/` preservando el `.zip` original, se auditaron los 5 HTML de Figma, se creó `PLAN.md` con reglas de clase y matriz de trazabilidad a los 13 componentes, y se generaron los 7 documentos en `plan/` con `plan/fase-01-discovery.md` completo. **Siguiente paso:** Ejecutar **Fase 2** (`plan/fase-02-diseno-y-arquitectura.md`) para definir el contrato exacto de datos iniciales, estado en `App.jsx`, props unidireccionales y eventos entre los 13 componentes. |
+| 2026-12-03 | Antigravity | Fase 1 (`Ideacion_y_Product_Discovery`) | Completada (`[x]`) | Se inspeccionó `sistema_inventario/`, se descomprimió `files.zip` en `figma_html/` preservando el `.zip` original, se auditaron los 5 HTML de Figma, se creó `PLAN.md` con reglas de clase y matriz de trazabilidad a los 13 componentes, y se generaron los 7 documentos en `plan/` con `plan/fase-01-discovery.md` completo. **Siguiente paso:** Ejecutar **Fase 2** (`plan/fase-02-requisitos.md`). |
+| 2026-12-03 | Antigravity | Fase 2 (`Ingenieria_de_Requisitos_y_Regla_Figma`) | Completada (`[x]`) | Se contrastaron los campos exactos de los 5 HTML en `figma_html/`, se documentaron las 6 Historias de Usuario (`HU-01` a `HU-06`), fórmulas de estado/valorización/KPIs, estructura de movimiento Kardex y `Checklist de Subida a Figma` en `plan/fase-02-requisitos.md`; se añadió la sección `## 5. Entregables Obligatorios en Figma por Fase` en `PLAN.md` y el checklist de Figma en `fase-02` a `fase-07`. **Siguiente paso:** Generar la capa **SDD (`specs/`)** con las especificaciones técnicas y contratos de componentes antes de iniciar el scaffold. |

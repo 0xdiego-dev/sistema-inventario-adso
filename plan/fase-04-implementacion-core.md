@@ -32,3 +32,12 @@ Implementar la interfaz visual y el comportamiento individual de los 13 componen
 
 ## 5. Criterios de Salida y Relevo
 - Los 13 componentes renderizan fielmente los 5 diseños de Figma y están listos para conectar todos los flujos interactivos en la **Fase 5**.
+
+---
+
+## Checklist de Subida a Figma
+*(Página destino en Figma: **`04 - UI Kit y Design System`**)*
+
+- [ ] Documentar tokens de color (`#2563EB`, `#F8FAFC`, `#FFFFFF`, `#0F172A`, semánticos éxito/advertencia/peligro).
+- [ ] Documentar escalas tipográficas (`Manrope` y `Inter`), botones, inputs, selects, chips y badges.
+- [ ] Registrar el set de íconos `lucide-react` utilizados en los 13 componentes.
