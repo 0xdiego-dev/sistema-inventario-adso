@@ -37,7 +37,7 @@ export default function ModalAjusteStock({
         role="dialog"
         aria-modal="true"
         aria-labelledby="modal-ajuste-titulo"
-        className="flex w-full max-w-[480px] flex-col gap-5 rounded-lg border border-[#E2E8F0] bg-white p-6 shadow-xl"
+        className="flex max-h-[calc(100dvh-2rem)] w-full max-w-[480px] flex-col gap-5 overflow-y-auto rounded-lg border border-[#E2E8F0] bg-white p-6 shadow-xl"
       >
         <div className="flex items-start justify-between gap-4">
           <div className="flex flex-col gap-1">
