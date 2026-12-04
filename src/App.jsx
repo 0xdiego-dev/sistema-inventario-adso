@@ -59,8 +59,8 @@ function validarFormularioProducto(formulario, productos, productoEnEdicion) {
     errores.sku = `El SKU "${sku}" ya existe en el catálogo.`
   }
 
-  if (!formulario.categoria) {
-    errores.categoria = 'Selecciona una categoría.'
+  if (!CATEGORIAS.includes(formulario.categoria)) {
+    errores.categoria = 'Selecciona una categoría válida.'
   }
 
   for (const [campo, mensajeObligatorio, mensajeDecimal] of [
@@ -77,7 +77,7 @@ function validarFormularioProducto(formulario, productos, productoEnEdicion) {
     }
 
     const valor = Number(formulario[campo])
-    if (Number.isNaN(valor) || valor < 0) {
+    if (!Number.isFinite(valor) || valor < 0) {
       errores[campo] =
         campo === 'stockActual'
           ? 'La cantidad no puede ser negativa.'
@@ -89,7 +89,7 @@ function validarFormularioProducto(formulario, productos, productoEnEdicion) {
 
   if (formulario.precioCompra !== '') {
     const precioCompra = Number(formulario.precioCompra)
-    if (Number.isNaN(precioCompra) || precioCompra < 0) {
+    if (!Number.isFinite(precioCompra) || precioCompra < 0) {
       errores.precioCompra = 'El precio de compra no puede ser negativo.'
     }
   }
@@ -98,12 +98,40 @@ function validarFormularioProducto(formulario, productos, productoEnEdicion) {
     errores.precioUnitario = 'El precio de venta es obligatorio.'
   } else {
     const precioUnitario = Number(formulario.precioUnitario)
-    if (Number.isNaN(precioUnitario) || precioUnitario < 0) {
+    if (!Number.isFinite(precioUnitario) || precioUnitario < 0) {
       errores.precioUnitario = 'El precio de venta no puede ser negativo.'
     }
   }
 
   return errores
+}
+
+function crearIdUnico(prefijo, elementos) {
+  const base = `${prefijo}-${Date.now()}`
+  let id = base
+  let consecutivo = 1
+
+  while (elementos.some((elemento) => elemento.id === id)) {
+    id = `${base}-${consecutivo}`
+    consecutivo += 1
+  }
+
+  return id
+}
+
+function crearMovimiento(producto, datos, movimientos) {
+  return {
+    id: crearIdUnico('mov', movimientos),
+    fecha: obtenerFechaActualKardex(),
+    sku: producto.sku,
+    productoNombre: producto.nombre,
+    tipo: datos.tipo,
+    cantidad: datos.cantidad,
+    stockAnterior: datos.stockAnterior,
+    stockNuevo: datos.stockNuevo,
+    responsable: datos.responsable,
+    motivo: datos.motivo,
+  }
 }
 
 const AJUSTE_INICIAL = {
@@ -301,35 +329,54 @@ export default function App() {
     }
 
     if (datosProducto.id) {
+      const productoActualizado = { ...productoEnEdicion, ...datosProducto }
       setProductos((prev) =>
-        prev.map((p) =>
-          p.id === datosProducto.id ? { ...p, ...datosProducto } : p,
-        ),
+        prev.map((p) => (p.id === datosProducto.id ? productoActualizado : p)),
       )
+
+      const stockAnterior = Number(productoEnEdicion.stockActual)
+      if (productoActualizado.stockActual !== stockAnterior) {
+        const diferenciaStock =
+          productoActualizado.stockActual - stockAnterior
+        const movimiento = crearMovimiento(
+          productoActualizado,
+          {
+            tipo: diferenciaStock > 0 ? 'Entrada' : 'Salida',
+            cantidad: Math.abs(diferenciaStock),
+            stockAnterior,
+            stockNuevo: productoActualizado.stockActual,
+            responsable: 'Operador de bodega',
+            motivo: 'Ajuste de existencias durante la edición del producto',
+          },
+          movimientos,
+        )
+        setMovimientos((prev) => [movimiento, ...prev])
+      }
+
       setNotificacion(
         `Producto "${datosProducto.nombre}" actualizado correctamente.`,
       )
     } else {
       const nuevoProducto = {
         ...datosProducto,
-        id: `prod-${Date.now()}`,
+        id: crearIdUnico('prod', productos),
       }
       setProductos((prev) => [nuevoProducto, ...prev])
       setPaginaProductos(1)
 
       if (nuevoProducto.stockActual > 0) {
-        const movimientoInicial = {
-          id: `mov-${Date.now()}`,
-          fecha: obtenerFechaActualKardex(),
-          sku: nuevoProducto.sku,
-          productoNombre: nuevoProducto.nombre,
-          tipo: 'Entrada',
-          cantidad: nuevoProducto.stockActual,
-          stockAnterior: 0,
-          stockNuevo: nuevoProducto.stockActual,
-          responsable: 'Laura Restrepo',
-          motivo: 'Inventario inicial al registrar producto',
-        }
+        const movimientoInicial = crearMovimiento(
+          nuevoProducto,
+          {
+            tipo: 'Entrada',
+            cantidad: nuevoProducto.stockActual,
+            stockAnterior: 0,
+            stockNuevo: nuevoProducto.stockActual,
+            responsable: 'Laura Restrepo',
+            motivo: 'Inventario inicial al registrar producto',
+          },
+          movimientos,
+        )
         setMovimientos((prev) => [movimientoInicial, ...prev])
       }
 
@@ -366,11 +413,22 @@ export default function App() {
 
   const handleAjusteRapido = (productoId, delta) => {
     const objetivo = productos.find((p) => p.id === productoId)
-    if (!objetivo) return
+    if (!objetivo) {
+      setNotificacion('No se encontró el producto para ajustar su stock.')
+      return
+    }
+
+    if (!Number.isInteger(delta) || delta === 0) {
+      setNotificacion('El ajuste rápido debe ser un número entero distinto de cero.')
+      return
+    }
 
     const stockAnterior = Number(objetivo.stockActual)
     const stockNuevo = stockAnterior + delta
-    if (stockNuevo < 0) return
+    if (stockNuevo < 0) {
+      setNotificacion('El stock no puede quedar por debajo de cero.')
+      return
+    }
 
     setProductos((prev) =>
       prev.map((p) =>
@@ -378,18 +436,18 @@ export default function App() {
       ),
     )
 
-    const nuevoMovimiento = {
-      id: `mov-${Date.now()}`,
-      fecha: obtenerFechaActualKardex(),
-      sku: objetivo.sku,
-      productoNombre: objetivo.nombre,
-      tipo: delta > 0 ? 'Entrada' : 'Salida',
-      cantidad: Math.abs(delta),
-      stockAnterior,
-      stockNuevo,
-      responsable: 'Operador de bodega',
-      motivo: delta > 0 ? 'Ajuste rápido (+1)' : 'Ajuste rápido (-1)',
-    }
+    const nuevoMovimiento = crearMovimiento(
+      objetivo,
+      {
+        tipo: delta > 0 ? 'Entrada' : 'Salida',
+        cantidad: Math.abs(delta),
+        stockAnterior,
+        stockNuevo,
+        responsable: 'Operador de bodega',
+        motivo: delta > 0 ? 'Ajuste rápido (+1)' : 'Ajuste rápido (-1)',
+      },
+      movimientos,
+    )
 
     setMovimientos((prev) => [nuevoMovimiento, ...prev])
     setNotificacion(
@@ -418,24 +476,33 @@ export default function App() {
       return
     }
 
-    if (esDescuento && cantidadNumerica > productoAjuste.stockActual) {
-      handleCambiarCampoAjuste(
-        'error',
-        `No puedes descontar ${cantidadNumerica} unidades porque el stock actual es ${productoAjuste.stockActual}.`,
-      )
+    const objetivo = productos.find((p) => p.id === productoAjuste.id)
+    if (!objetivo) {
+      setProductoAjuste(null)
+      setNotificacion('El producto ya no está disponible para ajustar.')
       return
     }
 
-    const objetivo = productos.find((p) => p.id === productoAjuste.id)
-    if (!objetivo) return
-
     const stockAnterior = Number(objetivo.stockActual)
+    if (esDescuento && cantidadNumerica > stockAnterior) {
+      handleCambiarCampoAjuste(
+        'error',
+        `No puedes descontar ${cantidadNumerica} unidades porque el stock actual es ${stockAnterior}.`,
+      )
+      return
+    }
 
     const stockNuevo = esDescuento
       ? stockAnterior - cantidadNumerica
       : stockAnterior + cantidadNumerica
 
-    if (stockNuevo < 0) return
+    if (stockNuevo < 0) {
+      handleCambiarCampoAjuste(
+        'error',
+        'El ajuste no puede dejar el stock por debajo de cero.',
+      )
+      return
+    }
 
     setProductos((prev) =>
       prev.map((p) =>
@@ -452,18 +519,18 @@ export default function App() {
             ? 'Merma / producto dañado'
             : 'Ajuste manual de conteo'
 
-    const nuevoMovimiento = {
-      id: `mov-${Date.now()}`,
-      fecha: obtenerFechaActualKardex(),
-      sku: objetivo.sku,
-      productoNombre: objetivo.nombre,
-      tipo: formularioAjuste.tipo,
-      cantidad: cantidadNumerica,
-      stockAnterior,
-      stockNuevo,
-      responsable: formularioAjuste.responsable.trim() || 'Administrador',
-      motivo: formularioAjuste.motivo.trim() || motivoPorDefecto,
-    }
+    const nuevoMovimiento = crearMovimiento(
+      objetivo,
+      {
+        tipo: formularioAjuste.tipo,
+        cantidad: cantidadNumerica,
+        stockAnterior,
+        stockNuevo,
+        responsable: formularioAjuste.responsable.trim() || 'Administrador',
+        motivo: formularioAjuste.motivo.trim() || motivoPorDefecto,
+      },
+      movimientos,
+    )
 
     setMovimientos((prev) => [nuevoMovimiento, ...prev])
     setProductoAjuste(null)
@@ -480,11 +547,15 @@ export default function App() {
 
   const handleConfirmarEliminar = (productoId) => {
     const objetivo = productos.find((p) => p.id === productoId)
+    if (!objetivo) {
+      setProductoEliminar(null)
+      setNotificacion('El producto ya no está disponible para eliminar.')
+      return
+    }
+
     setProductos((prev) => prev.filter((p) => p.id !== productoId))
     setProductoEliminar(null)
-    if (objetivo) {
-      setNotificacion(`Producto "${objetivo.nombre}" eliminado del catálogo.`)
-    }
+    setNotificacion(`Producto "${objetivo.nombre}" eliminado del catálogo.`)
   }
 
   const handleRestaurarEjemplo = () => {
