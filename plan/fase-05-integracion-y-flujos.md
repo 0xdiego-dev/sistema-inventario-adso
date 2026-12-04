@@ -1,7 +1,8 @@
 # Fase 5: Integración de Flujos (CRUD, Alertas, Kardex y Modales)
 
 - **Proyecto:** Proyecto 6 — Sistema de Inventario para Pequeña Empresa (ADSO Ficha 3310115 — SENA CDMC)
-- **Estado:** Pendiente (`[ ]`)
+- **Estado:** Completada (`[x]`)
+- **Resultados QA responsive:** [`plan/fase-05-qa.md`](./fase-05-qa.md)
 - **Precondición:** Fase 4 (`plan/fase-04-implementacion-core.md`) completada.
 
 ---
@@ -16,13 +17,13 @@ Conectar de extremo a extremo todos los flujos de negocio en `App.jsx` para que 
 - Flujo completo **Eliminar producto** (`Eliminar` -> `ModalEliminarProducto` -> remoción segura).
 - Flujo completo **Alertas y Filtros** (clic en `"Ver productos por reponer"`, chips de estado, búsqueda por texto/SKU, selector de categoría y filtros de `Kardex`).
 
-## 3. Checklist de Ejecución (Por completar en Fase 5)
-- [ ] Conectar navegación condicional entre `Inicio`, `Alertas`, `Kardex` y `ProductoForm`.
-- [ ] Integrar CRUD de productos y validaciones de formulario (incluyendo cantidad negativa y campos `*`).
-- [ ] Integrar `ModalAjusteStock` con generación automática de entradas en el Kardex.
-- [ ] Integrar `ModalEliminarProducto` con cierre y confirmación segura.
-- [ ] Verificar consistencia numérica en KPIs, contadores de chips, alertas y paginación.
-- [ ] Actualizar `PLAN.md` marcando Fase 5 `[x]` y registrar relevo hacia Fase 6.
+## 3. Checklist de Ejecución (Completado en Fase 5)
+- [x] Conectar navegación condicional entre `Inicio`, `Alertas`, `Kardex` y `ProductoForm`.
+- [x] Integrar CRUD de productos y validaciones de formulario (incluyendo cantidad negativa y campos `*`).
+- [x] Integrar `ModalAjusteStock` con generación automática de entradas en el Kardex.
+- [x] Integrar `ModalEliminarProducto` con cierre y confirmación segura.
+- [x] Verificar consistencia numérica en KPIs, contadores de chips, alertas y paginación.
+- [x] Actualizar `PLAN.md` marcando Fase 5 `[x]` y registrar relevo hacia Fase 6.
 
 ## 4. Restricciones Técnicas Aplicables
 - Mantener flujo 100 % unidireccional de `props` desde `App.jsx` y uso exclusivo de `useState`.

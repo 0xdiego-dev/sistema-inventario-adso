@@ -13,7 +13,7 @@ export default function ModalEliminarProducto({
         aria-modal="true"
         aria-labelledby="modal-eliminar-titulo"
         aria-describedby="modal-eliminar-mensaje"
-        className="flex w-full max-w-[480px] flex-col gap-6 rounded-lg border border-[#E2E8F0] bg-white p-7 shadow-xl"
+        className="flex max-h-[calc(100dvh-2rem)] w-full max-w-[480px] flex-col gap-6 overflow-y-auto rounded-lg border border-[#E2E8F0] bg-white p-7 shadow-xl"
       >
         <div className="flex items-center gap-4">
           <span
