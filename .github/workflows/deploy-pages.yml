@@ -1,52 +1,113 @@
+
+# ============================================================
+# WORKFLOW: DEPLOY TO GITHUB PAGES
+# Descripción: Automatiza la compilación y publicación
+# del proyecto web utilizando GitHub Actions.
+# ============================================================
+
 name: Deploy to GitHub Pages
 
+# Configuración de los eventos que ejecutan el workflow.
 on:
+  # Ejecuta el proceso cuando se realizan cambios
+  # en las siguientes ramas del repositorio.
   push:
     branches:
       - main
       - feat/implementacion-completa
+
+  # Permite ejecutar el workflow manualmente
+  # desde la sección Actions de GitHub.
   workflow_dispatch:
 
+# Permisos necesarios para acceder al repositorio
+# y realizar la publicación en GitHub Pages.
 permissions:
   contents: read
   pages: write
   id-token: write
 
+# Controla las ejecuciones simultáneas del workflow.
 concurrency:
+  # Agrupa las ejecuciones relacionadas con GitHub Pages.
   group: pages
+
+  # Cancela una ejecución anterior cuando comienza otra nueva.
   cancel-in-progress: true
+
+# ============================================================
+# JOB 1: BUILD
+# Descripción: Prepara el entorno, instala dependencias
+# y genera los archivos compilados de la aplicación.
+# ============================================================
 
 jobs:
   build:
+    # Define el sistema operativo donde se ejecutará el trabajo.
     runs-on: ubuntu-latest
+
     steps:
+      # Descarga el código fuente del repositorio
+      # para permitir su utilización durante el proceso.
       - name: Checkout
         uses: actions/checkout@v4
+
+      # Configura Node.js en la versión 22.
+      # También habilita la caché de npm para optimizar
+      # las instalaciones de dependencias.
       - name: Set up Node
         uses: actions/setup-node@v4
         with:
           node-version: 22
           cache: npm
+
+      # Instala las dependencias del proyecto
+      # utilizando las versiones del package-lock.json.
       - name: Install dependencies
         run: npm ci
+
+      # Ejecuta el comando de compilación definido
+      # en package.json y genera la carpeta dist.
       - name: Build
         run: npm run build
+
+      # Configura GitHub Pages para permitir
+      # la publicación de los archivos del proyecto.
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
         with:
           enablement: true
+
+      # Carga la carpeta dist como un artefacto
+      # que será utilizado posteriormente en el despliegue.
       - name: Upload build artifact
         uses: actions/upload-pages-artifact@v3
         with:
           path: dist
 
+  # ==========================================================
+  # JOB 2: DEPLOY
+  # Descripción: Publica en GitHub Pages los archivos
+  # generados durante el proceso de compilación.
+  # ==========================================================
+
   deploy:
+    # Define el entorno de publicación y registra
+    # la URL generada después del despliegue.
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
+
+    # Ejecuta el trabajo en un entorno Ubuntu.
     runs-on: ubuntu-latest
+
+    # Establece que este trabajo debe esperar
+    # a que el proceso build finalice correctamente.
     needs: build
+
     steps:
+      # Publica el artefacto generado en el trabajo build
+      # y permite recuperar la URL final de GitHub Pages.
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
