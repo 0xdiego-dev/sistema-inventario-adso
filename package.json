@@ -1,48 +1,12 @@
 
 {
-  /*
-   * ARCHIVO: package-lock.json
-   * DESCRIPCIÓN:
-   * Registra las versiones exactas de las dependencias
-   * utilizadas en el proyecto para garantizar instalaciones
-   * consistentes en diferentes entornos.
-   */
-
-  // Nombre y versión del proyecto.
   "name": "sistema-inventario-adso",
   "version": "1.0.0",
-
-  // Versión del formato utilizado por npm para este archivo.
-  "lockfileVersion": 3,
-
-  // Indica que el archivo utiliza dependencias.
-  "requires": true,
-
-  // Contiene los paquetes y sus respectivas configuraciones.
-  "packages": {
-    "": {
-      // Información principal del proyecto.
-      "name": "sistema-inventario-adso",
-      "version": "1.0.0",
-
-      // Librerías necesarias para el funcionamiento
-      // de la aplicación.
-      "dependencies": {
-        "lucide-react": "^0.511.0",
-        "react": "^19.1.0",
-        "react-dom": "^19.1.0"
-      },
-
-      // Herramientas utilizadas durante el desarrollo
-      // y la compilación del proyecto.
-      "devDependencies": {
-        "@tailwindcss/vite": "^4.1.7",
-        "@vitejs/plugin-react": "^4.4.1",
-        "tailwindcss": "^4.1.7"
-      }
-    }
-
-    // A continuación se registran las dependencias
-    // instaladas, sus versiones, licencias y requisitos.
+  "description": "Sistema web para la gestión y control de inventario de la Ferretería El Constructor.",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
   }
 }
