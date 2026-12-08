@@ -1,8 +1,29 @@
-# Dependencias
+
+# ============================================================
+# ARCHIVO: .gitignore
+# DESCRIPCIÓN:
+# Define los archivos y directorios que Git debe ignorar
+# para evitar incluir dependencias, archivos temporales,
+# compilaciones y configuraciones locales en el repositorio.
+# ============================================================
+
+
+# ------------------------------------------------------------
+# 1. DEPENDENCIAS
+# Directorios que contienen librerías y paquetes instalados
+# por los gestores de dependencias del proyecto.
+# ------------------------------------------------------------
+
 node_modules/
 vendor/
 
-# Archivos generados y compilaciones
+
+# ------------------------------------------------------------
+# 2. ARCHIVOS GENERADOS Y COMPILACIONES
+# Excluye carpetas generadas durante la construcción,
+# ejecución, optimización y pruebas de la aplicación.
+# ------------------------------------------------------------
+
 build/
 dist/
 out/
@@ -11,27 +32,64 @@ coverage/
 .nuxt/
 .cache/
 
-# Temporales, registros y cachés
+
+# ------------------------------------------------------------
+# 3. ARCHIVOS TEMPORALES, REGISTROS Y CACHÉS
+# Evita almacenar archivos temporales, registros de errores
+# y archivos de depuración generados durante el desarrollo.
+# ------------------------------------------------------------
+
 .tmp/
 tmp/
 temp/
+
 *.tmp
 *.temp
 *.log
+
 npm-debug.log*
 yarn-debug.log*
 pnpm-debug.log*
 
-# Variables de entorno y secretos
+
+# ------------------------------------------------------------
+# 4. VARIABLES DE ENTORNO Y DATOS SENSIBLES
+# Excluye archivos que pueden contener configuraciones
+# privadas, credenciales, claves y datos de conexión.
+# Se permite mantener .env.example como plantilla
+# de las variables necesarias para configurar el proyecto.
+# ------------------------------------------------------------
+
 .env
 .env.*
+
 !.env.example
 
-# Sistema operativo y editores
+
+# ------------------------------------------------------------
+# 5. ARCHIVOS DEL SISTEMA OPERATIVO
+# Ignora archivos generados automáticamente por diferentes
+# sistemas operativos para almacenar información local.
+# ------------------------------------------------------------
+
 .DS_Store
 Thumbs.db
 desktop.ini
+
+
+# ------------------------------------------------------------
+# 6. CONFIGURACIONES DE EDITORES E IDE
+# Excluye configuraciones personales de Visual Studio Code,
+# IntelliJ IDEA y archivos temporales de editores de texto.
+# ------------------------------------------------------------
+
 .vscode/
 .idea/
+
 *.swp
 *.swo
+
+
+# ============================================================
+# FIN DEL ARCHIVO .gitignore
+# ============================================================
