@@ -20,6 +20,7 @@ import ModalAjusteStock from './components/ModalAjusteStock.jsx'
 import ModalEliminarProducto from './components/ModalEliminarProducto.jsx'
 import Footer from './components/Footer.jsx'
 import GuiaExposicion from './components/GuiaExposicion.jsx'
+import Portada from './components/Portada.jsx'
 
 const ITEMS_POR_PAGINA = 10
 
@@ -149,7 +150,8 @@ const AJUSTE_INICIAL = {
 export default function App() {
   const [productos, setProductos] = useState(PRODUCTOS_INICIALES)
   const [movimientos, setMovimientos] = useState(MOVIMIENTOS_INICIALES)
-  const [vistaActiva, setVistaActiva] = useState('inicio')
+  // La portada es la entrada inicial; "inicio" conserva el nombre interno del tablero.
+  const [vistaActiva, setVistaActiva] = useState('portada')
 
   // Filtros y paginación de Inicio
   const [busqueda, setBusqueda] = useState('')
@@ -568,13 +570,16 @@ export default function App() {
 
   return (
     <div className="flex min-h-screen flex-col bg-[#F8FAFC] text-[#0F172A]">
-      <Navbar
-        vistaActiva={vistaActiva}
-        onCambiarVista={setVistaActiva}
-        alertasCount={alertasCount}
-        movimientosCount={movimientos.length}
-        onAbrirNuevoProducto={handleAbrirNuevoProducto}
-      />
+      {/* La portada se muestra sin el marco de navegación del sistema. */}
+      {vistaActiva !== 'portada' && (
+        <Navbar
+          vistaActiva={vistaActiva}
+          onCambiarVista={setVistaActiva}
+          alertasCount={alertasCount}
+          movimientosCount={movimientos.length}
+          onAbrirNuevoProducto={handleAbrirNuevoProducto}
+        />
+      )}
 
       <main className="mx-auto flex w-full max-w-[1440px] flex-1 flex-col gap-6 px-4 py-6 sm:px-6 sm:py-8 lg:px-10">
         {notificacion && (
@@ -595,6 +600,18 @@ export default function App() {
               <X className="h-4 w-4" aria-hidden="true" />
             </button>
           </div>
+        )}
+
+        {/* Los datos del resumen se calculan en App y se envían a la portada por props. */}
+        {vistaActiva === 'portada' && (
+          <Portada
+            totalProductos={kpis.totalProductos}
+            totalUnidades={kpis.totalUnidades}
+            alertasCount={alertasCount}
+            movimientosCount={movimientos.length}
+            onIrInventario={() => setVistaActiva('inicio')}
+            onVerAlertas={() => setVistaActiva('alertas')}
+          />
         )}
 
         {vistaActiva === 'inicio' && (
@@ -618,6 +635,7 @@ export default function App() {
             onCambiarPagina={setPaginaProductos}
             onAbrirNuevoProducto={handleAbrirNuevoProducto}
             onRestaurarEjemplo={handleRestaurarEjemplo}
+            onVolverPortada={() => setVistaActiva('portada')}
             onIrAlertas={() => setVistaActiva('alertas')}
             onAjusteRapido={handleAjusteRapido}
             onAbrirModalAjuste={handleAbrirModalAjuste}
@@ -672,12 +690,15 @@ export default function App() {
         )}
       </main>
 
-      <Footer
-        totalProductos={kpis.totalProductos}
-        totalUnidades={kpis.totalUnidades}
-        totalMovimientos={movimientos.length}
-        onIrExposicion={() => setVistaActiva('exposicion')}
-      />
+      {/* El pie de página también pertenece únicamente a las vistas internas. */}
+      {vistaActiva !== 'portada' && (
+        <Footer
+          totalProductos={kpis.totalProductos}
+          totalUnidades={kpis.totalUnidades}
+          totalMovimientos={movimientos.length}
+          onIrExposicion={() => setVistaActiva('exposicion')}
+        />
+      )}
 
       {modalFormAbierto && (
         <ProductoForm

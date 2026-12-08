@@ -1,4 +1,5 @@
 import {
+  ArrowLeft,
   AlertTriangle,
   Boxes,
   CheckCircle2,
@@ -35,6 +36,7 @@ export default function Inicio({
   onCambiarPagina,
   onAbrirNuevoProducto,
   onRestaurarEjemplo,
+  onVolverPortada,
   onIrAlertas,
   onAjusteRapido,
   onAbrirModalAjuste,
@@ -95,6 +97,14 @@ export default function Inicio({
         subtitulo="Ferretería El Constructor · Control de existencias, alertas y valorización en tiempo real."
         acciones={
           <>
+            <button
+              type="button"
+              onClick={onVolverPortada}
+              className="inline-flex h-10 items-center gap-2 rounded-sm border border-[#64748B] bg-white px-4 text-sm font-semibold text-[#475569] transition hover:bg-[#F8FAFC] hover:text-[#0F172A]"
+            >
+              <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+              <span>Volver al inicio</span>
+            </button>
             <button
               type="button"
               onClick={onRestaurarEjemplo}

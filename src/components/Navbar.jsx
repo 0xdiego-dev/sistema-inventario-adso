@@ -1,14 +1,15 @@
 import {
   AlertTriangle,
+  Boxes,
   BookOpen,
   ClipboardList,
   Hammer,
-  Package,
   Plus,
 } from 'lucide-react'
 
 /**
- * Barra de navegación principal con acceso a vistas, contadores en vivo y acción rápida.
+ * Navegación interna: el logo regresa a la portada y los enlaces cambian de vista
+ * dentro del sistema. Los contadores se reciben desde el estado de App.
  */
 export default function Navbar({
   vistaActiva,
@@ -20,8 +21,8 @@ export default function Navbar({
   const enlaces = [
     {
       id: 'inicio',
-      etiqueta: 'Inicio',
-      icono: Package,
+      etiqueta: 'Inventario',
+      icono: Boxes,
     },
     {
       id: 'alertas',
@@ -43,7 +44,7 @@ export default function Navbar({
       <div className="mx-auto flex w-full max-w-[1440px] flex-wrap items-center justify-between gap-4 px-4 py-3 sm:px-6 lg:px-10">
         <button
           type="button"
-          onClick={() => onCambiarVista('inicio')}
+          onClick={() => onCambiarVista('portada')}
           className="flex items-center gap-3 rounded-lg text-left transition hover:opacity-90"
         >
           <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-[#2563EB] text-white shadow-xs">
