@@ -86,14 +86,14 @@ export default function AlertaItem({ producto, onAbrirModalAjuste }) {
           <span>Nivel frente al mínimo</span>
           <span className="font-semibold tabular-nums">{porcentajeStock}%</span>
         </div>
-        <div className="h-2 w-full overflow-hidden rounded-full bg-[#E2E8F0]">
-          <div
-            className={`h-full rounded-full ${
-              esAgotado ? 'bg-[#B91C1C]' : 'bg-[#D97706]'
-            }`}
-            style={{ width: `${porcentajeStock}%` }}
-          />
-        </div>
+        <progress
+          className={`alerta-progreso ${
+            esAgotado ? 'alerta-progreso--agotado' : 'alerta-progreso--bajo'
+          }`}
+          value={porcentajeStock}
+          max={100}
+          aria-label="Nivel frente al mínimo"
+        />
       </div>
 
       <div className="flex items-center justify-between gap-3 border-t border-[#E2E8F0] pt-3">

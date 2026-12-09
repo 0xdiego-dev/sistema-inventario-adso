@@ -1,3 +1,4 @@
+import { useEffect, useRef } from 'react'
 import {
   AlertTriangle,
   CheckCircle2,
@@ -49,6 +50,26 @@ export default function ProductoTabla({
   onAbrirEliminar,
   onLimpiarFiltros,
 }) {
+  const bottomScrollRef = useRef(null)
+  const tableScrollRef = useRef(null)
+  const tableRef = useRef(null)
+  const spacerRef = useRef(null)
+
+  useEffect(() => {
+    const tabla = tableRef.current
+    const espaciador = spacerRef.current
+    if (!tabla || !espaciador) return
+
+    const actualizarAncho = () => {
+      espaciador.style.width = `${tabla.scrollWidth}px`
+    }
+
+    actualizarAncho()
+    const observer = new ResizeObserver(actualizarAncho)
+    observer.observe(tabla)
+    return () => observer.disconnect()
+  }, [productosPaginados])
+
   if (totalFiltrados === 0) {
     return (
       <section className="flex flex-col items-center justify-center gap-3 rounded-lg border border-[#E2E8F0] bg-white px-6 py-14 text-center">
@@ -77,10 +98,21 @@ export default function ProductoTabla({
   const finRango = Math.min(paginaActual * itemsPorPagina, totalFiltrados)
   const paginas = Array.from({ length: totalPaginas }, (_, idx) => idx + 1)
 
+  const sincronizarScroll = (origen, destino) => {
+    if (origen.current && destino.current && destino.current.scrollLeft !== origen.current.scrollLeft) {
+      destino.current.scrollLeft = origen.current.scrollLeft
+    }
+  }
+
   return (
-    <section className="overflow-hidden rounded-lg border border-[#E2E8F0] bg-white">
-      <div className="overflow-x-auto">
+    <section className="rounded-lg border border-[#E2E8F0] bg-white">
+      <div
+        ref={tableScrollRef}
+        onScroll={() => sincronizarScroll(tableScrollRef, bottomScrollRef)}
+        className="tabla-sin-barra"
+      >
         <table
+          ref={tableRef}
           aria-label="Listado de productos"
           className="w-full min-w-[980px] border-collapse text-left"
         >
@@ -239,6 +271,15 @@ export default function ProductoTabla({
             })}
           </tbody>
         </table>
+      </div>
+
+      <div
+        ref={bottomScrollRef}
+        onScroll={() => sincronizarScroll(bottomScrollRef, tableScrollRef)}
+        className="tabla-scroll sticky bottom-0 z-20 border-t border-[#E2E8F0] bg-[#F8FAFC]"
+        aria-hidden="true"
+      >
+        <div ref={spacerRef} className="h-[1px]" />
       </div>
 
       <div className="flex flex-col items-center justify-between gap-3 border-t border-[#E2E8F0] px-5 py-4 sm:flex-row">

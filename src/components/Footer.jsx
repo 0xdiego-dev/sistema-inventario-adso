@@ -31,9 +31,17 @@ export default function Footer({
           <button
             type="button"
             onClick={onIrExposicion}
-            className="inline-flex items-center gap-1.5 rounded-sm border border-[#64748B] bg-white px-3 py-1.5 text-xs font-semibold text-[#475569] transition hover:bg-[#F8FAFC] hover:text-[#0F172A]"
+            aria-label="Guía de exposición"
+            title="Guía de exposición"
+            className="group relative inline-flex items-center gap-1.5 rounded-sm border border-[#64748B] bg-white px-3 py-1.5 text-xs font-semibold text-[#475569] transition hover:bg-[#F8FAFC] hover:text-[#0F172A]"
           >
             <BookOpen className="h-3.5 w-3.5" aria-hidden="true" />
+            <span
+              role="tooltip"
+              className="pointer-events-none absolute bottom-full right-0 mb-2 whitespace-nowrap rounded-sm bg-[#0F172A] px-2.5 py-1 text-xs font-medium text-white opacity-0 shadow-sm transition-opacity duration-150 group-hover:opacity-100 group-focus-visible:opacity-100"
+            >
+              Guía de exposición
+            </span>
           </button>
         </div>
       </div>

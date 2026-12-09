@@ -3,9 +3,9 @@ import {
   Boxes,
   BookOpen,
   ClipboardList,
-  Hammer,
   Plus,
 } from 'lucide-react'
+import logoConstructor from '../assets/logo.svg'
 
 /**
  * Navegación interna: el logo regresa a la portada y los enlaces cambian de vista
@@ -47,9 +47,11 @@ export default function Navbar({
           onClick={() => onCambiarVista('portada')}
           className="flex items-center gap-3 rounded-lg text-left transition hover:opacity-90"
         >
-          <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-[#2563EB] text-white shadow-xs">
-            <Hammer className="h-5 w-5" aria-hidden="true" />
-          </span>
+          <img
+            src={logoConstructor}
+            alt="Logo Ferretería El Constructor"
+            className="h-10 w-10 rounded-lg object-contain shadow-xs"
+          />
           <div>
             <span className="font-display block text-base font-bold leading-tight text-[#0F172A]">
               Ferretería El Constructor

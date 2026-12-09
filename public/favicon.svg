@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Logo Ferretería El Constructor">
+  <rect width="64" height="64" rx="14" fill="#162B4D" />
+  <rect x="6" y="6" width="52" height="52" rx="10" fill="none" stroke="#2563EB" stroke-width="2" />
+  <path d="M18 22h22l6 6-4 4-4-4v20h-7V28H18v-6z" fill="#FFFFFF" />
+  <rect x="16" y="42" width="12" height="6" rx="1.5" fill="#60A5FA" />
+</svg>

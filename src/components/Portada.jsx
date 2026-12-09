@@ -4,8 +4,8 @@ import {
   Boxes,
   ClipboardList,
   PackageCheck,
-  ShieldCheck,
 } from 'lucide-react'
+import logoConstructor from '../assets/logo.svg'
 
 const beneficios = [
   {
@@ -50,129 +50,99 @@ export default function Portada({
   onVerAlertas,
 }) {
   return (
-    <div className="flex flex-col gap-8">
-      <section className="relative isolate overflow-hidden rounded-2xl bg-[#0F172A] px-6 py-10 text-white sm:px-10 sm:py-14 lg:px-14">
-        <div
-          aria-hidden="true"
-          className="absolute -right-20 -top-32 -z-10 h-96 w-96 rounded-full bg-[#2563EB]/30 blur-3xl"
-        />
-        <div className="grid items-center gap-10 lg:grid-cols-[1.3fr_0.7fr]">
-          <div className="max-w-2xl">
-            <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3 py-1 text-xs font-semibold text-blue-100">
-              <ShieldCheck className="h-4 w-4" aria-hidden="true" />
+    <div className="portada">
+      <section className="portada-hero">
+        <div>
+          <div className="portada-marca">
+            <img
+              src={logoConstructor}
+              alt="Logo Ferretería El Constructor"
+              className="portada-logo"
+            />
+            <span className="portada-badge-marca">
               Ferretería El Constructor
             </span>
-            <h1 className="font-display mt-5 text-4xl font-extrabold leading-tight sm:text-5xl">
-              Todo tu inventario,
-              <span className="block text-blue-300">bajo control.</span>
-            </h1>
-            <p className="mt-4 max-w-xl text-base leading-7 text-slate-300 sm:text-lg">
-              Administra productos, controla existencias y consulta cada
-              movimiento de tu ferretería desde un solo lugar.
-            </p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <button
-                type="button"
-                onClick={onIrInventario}
-                className="inline-flex h-12 items-center gap-2 rounded-md bg-[#2563EB] px-5 text-sm font-bold text-white transition hover:bg-[#1D4ED8]"
-              >
-                Ir al inventario
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
-              </button>
-              <button
-                type="button"
-                onClick={onVerAlertas}
-                className="inline-flex h-12 items-center gap-2 rounded-md border border-white/25 bg-white/5 px-5 text-sm font-semibold text-white transition hover:bg-white/10"
-              >
-                Ver alertas
-                {alertasCount > 0 && (
-                  <span className="rounded-full bg-amber-300 px-2 py-0.5 text-xs font-bold text-amber-950">
-                    {alertasCount}
-                  </span>
-                )}
-              </button>
-            </div>
           </div>
+          <h1 className="portada-titulo">
+            Todo tu inventario,
+            <span className="portada-titulo-acento">bajo control.</span>
+          </h1>
+          <p className="portada-descripcion">
+            Administra productos, controla existencias y consulta cada
+            movimiento de tu ferretería desde un solo lugar.
+          </p>
+          <div className="portada-acciones">
+            <button
+              type="button"
+              onClick={onIrInventario}
+              className="portada-btn-primario"
+            >
+              Ir al inventario
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </button>
+            <button
+              type="button"
+              onClick={onVerAlertas}
+              className="portada-btn-secundario"
+            >
+              Ver alertas
+              {alertasCount > 0 && (
+                <span className="portada-alerta-pill">{alertasCount}</span>
+              )}
+            </button>
+          </div>
+        </div>
 
-          <div className="rounded-xl border border-white/10 bg-white/[0.07] p-5 backdrop-blur-sm sm:p-6">
-            <div className="flex items-center gap-3 border-b border-white/10 pb-4">
-              <span className="flex h-11 w-11 items-center justify-center rounded-lg bg-blue-400/15 text-blue-200">
-                <PackageCheck className="h-5 w-5" aria-hidden="true" />
-              </span>
-              <div>
-                <p className="text-sm font-semibold text-white">
-                  Resumen del sistema
-                </p>
-                <p className="text-xs text-slate-400">
-                  Datos actuales del inventario
-                </p>
-              </div>
+        <div className="portada-resumen">
+          <div className="portada-resumen-head">
+            <span className="portada-resumen-icono">
+              <PackageCheck className="h-5 w-5" aria-hidden="true" />
+            </span>
+            <div>
+              <p className="portada-resumen-titulo">Resumen del sistema</p>
+              <p className="portada-resumen-sub">
+                Datos actuales del inventario
+              </p>
             </div>
-            <dl className="grid grid-cols-2 gap-4 pt-5">
-              <div className="rounded-lg bg-white/[0.06] p-4">
-                <dt className="text-xs font-medium text-slate-400">
-                  Productos
-                </dt>
-                <dd className="font-display mt-1 text-2xl font-bold text-white">
-                  {totalProductos}
-                </dd>
-              </div>
-              <div className="rounded-lg bg-white/[0.06] p-4">
-                <dt className="text-xs font-medium text-slate-400">
-                  Unidades
-                </dt>
-                <dd className="font-display mt-1 text-2xl font-bold text-white">
-                  {totalUnidades}
-                </dd>
-              </div>
-              <div className="rounded-lg bg-white/[0.06] p-4">
-                <dt className="text-xs font-medium text-slate-400">
-                  Alertas activas
-                </dt>
-                <dd className="font-display mt-1 text-2xl font-bold text-amber-300">
-                  {alertasCount}
-                </dd>
-              </div>
-              <div className="rounded-lg bg-white/[0.06] p-4">
-                <dt className="text-xs font-medium text-slate-400">
-                  Movimientos
-                </dt>
-                <dd className="font-display mt-1 text-2xl font-bold text-white">
-                  {movimientosCount}
-                </dd>
-              </div>
-            </dl>
           </div>
+          <dl className="portada-metricas">
+            <div className="portada-metrica">
+              <dt className="portada-metrica-dt">Productos</dt>
+              <dd className="portada-metrica-dd">{totalProductos}</dd>
+            </div>
+            <div className="portada-metrica">
+              <dt className="portada-metrica-dt">Unidades</dt>
+              <dd className="portada-metrica-dd">{totalUnidades}</dd>
+            </div>
+            <div className="portada-metrica">
+              <dt className="portada-metrica-dt">Alertas activas</dt>
+              <dd className="portada-metrica-dd portada-metrica-dd--alerta">
+                {alertasCount}
+              </dd>
+            </div>
+            <div className="portada-metrica">
+              <dt className="portada-metrica-dt">Movimientos</dt>
+              <dd className="portada-metrica-dd">{movimientosCount}</dd>
+            </div>
+          </dl>
         </div>
       </section>
 
-      <section aria-labelledby="funciones-titulo" className="flex flex-col gap-4">
+      <section aria-labelledby="funciones-titulo" className="portada-funciones">
         <div>
-          <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#2563EB]">
-            Herramientas del sistema
-          </p>
-          <h2
-            id="funciones-titulo"
-            className="font-display mt-1 text-2xl font-bold text-[#0F172A]"
-          >
+          <p className="portada-eyebrow">Herramientas del sistema</p>
+          <h2 id="funciones-titulo" className="portada-subtitulo">
             Lo que necesitas, en un solo lugar
           </h2>
         </div>
-        <div className="grid gap-4 md:grid-cols-3">
+        <div className="portada-grid">
           {beneficios.map(({ icono: Icono, titulo, descripcion }) => (
-            <article
-              key={titulo}
-              className="rounded-xl border border-[#E2E8F0] bg-white p-5 sm:p-6"
-            >
-              <span className="flex h-11 w-11 items-center justify-center rounded-lg bg-[#DBEAFE] text-[#1E40AF]">
+            <article key={titulo} className="portada-card">
+              <span className="portada-card-icono">
                 <Icono className="h-5 w-5" aria-hidden="true" />
               </span>
-              <h3 className="font-display mt-4 font-bold text-[#0F172A]">
-                {titulo}
-              </h3>
-              <p className="mt-1 text-sm leading-6 text-[#475569]">
-                {descripcion}
-              </p>
+              <h3 className="portada-card-titulo">{titulo}</h3>
+              <p className="portada-card-desc">{descripcion}</p>
             </article>
           ))}
         </div>
