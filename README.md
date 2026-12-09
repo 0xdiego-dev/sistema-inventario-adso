@@ -14,6 +14,12 @@
 </p>
 
 <p>
+  <a href="https://0xdiego-dev.github.io/sistema-inventario-adso/">
+    <img src="https://img.shields.io/badge/Abrir_aplicaci%C3%B3n-GitHub_Pages-0F766E?style=for-the-badge&logo=githubpages&logoColor=white" alt="Abrir aplicación desplegada en GitHub Pages" />
+  </a>
+</p>
+
+<p>
   <a href="#funcionalidades">Funcionalidades</a> ·
   <a href="#arquitectura">Arquitectura</a> ·
   <a href="#flujo-e-interacción">Flujo e Interacción</a> ·
