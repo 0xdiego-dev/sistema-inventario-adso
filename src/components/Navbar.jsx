@@ -39,7 +39,7 @@ export default function Navbar({
   ]
 
   return (
-    <header className="sticky top-0 z-30 border-b border-[#E2E8F0] bg-white/95 backdrop-blur-sm">
+    <header className="sticky top-0 z-30 border-b border-border-subtle bg-surface/95 backdrop-blur-sm">
       <div className="mx-auto flex w-full max-w-[1440px] flex-wrap items-center justify-between gap-4 px-4 py-3 sm:px-6 lg:px-10">
         <button
           type="button"
@@ -52,10 +52,10 @@ export default function Navbar({
             className="h-10 w-10 rounded-lg object-contain shadow-xs"
           />
           <div>
-            <span className="font-display block text-base font-bold leading-tight text-[#0F172A]">
+            <span className="font-display block text-base font-bold leading-tight text-primary">
               Ferretería El Constructor
             </span>
-            <span className="block text-xs font-medium text-[#475569]">
+            <span className="block text-xs font-medium text-tertiary">
               Control de Inventario · ADSO 3310115
             </span>
           </div>
@@ -77,8 +77,8 @@ export default function Navbar({
                 aria-current={activo ? 'page' : undefined}
                 className={`inline-flex h-10 items-center gap-2 rounded-md border px-3.5 text-sm font-semibold transition ${
                   activo
-                    ? 'border-[#2563EB] bg-[#DBEAFE] text-[#1E40AF]'
-                    : 'border-transparent bg-transparent text-[#475569] hover:bg-[#F8FAFC] hover:text-[#0F172A]'
+                    ? 'border-brand-teal bg-brand-teal-soft text-brand-teal'
+                    : 'border-transparent bg-transparent text-tertiary hover:bg-hover hover:text-primary'
                 }`}
               >
                 <Icono className="h-4 w-4 shrink-0" aria-hidden="true" />
@@ -87,10 +87,10 @@ export default function Navbar({
                   <span
                     className={`rounded-full px-2 py-0.5 text-xs font-bold tabular-nums ${
                       item.destacado
-                        ? 'bg-[#FEF3C7] text-[#92400E]'
+                        ? 'bg-low-bg text-low-text'
                         : activo
-                          ? 'bg-white text-[#1E40AF]'
-                          : 'bg-[#E2E8F0] text-[#475569]'
+                          ? 'bg-surface text-brand-teal'
+                          : 'bg-hover text-tertiary'
                     }`}
                   >
                     {item.contador}
@@ -105,7 +105,7 @@ export default function Navbar({
           <button
             type="button"
             onClick={onAbrirNuevoProducto}
-            className="inline-flex h-10 items-center gap-2 rounded-sm bg-[#2563EB] px-4 text-sm font-semibold text-white transition hover:bg-[#1D4ED8]"
+            className="inline-flex h-10 items-center gap-2 rounded-sm bg-brand-navy px-4 text-sm font-semibold text-white transition hover:bg-brand-navy-hover"
           >
             <Plus className="h-4 w-4" aria-hidden="true" />
             <span>Nuevo producto</span>

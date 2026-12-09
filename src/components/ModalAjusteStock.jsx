@@ -27,7 +27,7 @@ export default function ModalAjusteStock({
       : producto.stockActual
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#0F172A]/55 p-4">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-primary p-4">
       <form
         noValidate
         onSubmit={(e) => {
@@ -37,27 +37,27 @@ export default function ModalAjusteStock({
         role="dialog"
         aria-modal="true"
         aria-labelledby="modal-ajuste-titulo"
-        className="flex max-h-[calc(100dvh-2rem)] w-full max-w-[480px] flex-col gap-5 overflow-y-auto rounded-lg border border-[#E2E8F0] bg-white p-6 shadow-xl"
+        className="flex max-h-[calc(100dvh-2rem)] w-full max-w-[480px] flex-col gap-5 overflow-y-auto rounded-lg border border-border-subtle bg-surface p-6 shadow-xl"
       >
         <div className="flex items-start justify-between gap-4">
           <div className="flex flex-col gap-1">
             <h2
               id="modal-ajuste-titulo"
-              className="font-display text-xl font-bold text-[#0F172A]"
+              className="font-display text-xl font-bold text-primary"
             >
               Ajustar existencias
             </h2>
-            <p className="text-base font-semibold text-[#0F172A]">
+            <p className="text-base font-semibold text-primary">
               {producto.nombre}
             </p>
-            <p className="text-sm text-[#475569]">SKU {producto.sku}</p>
+            <p className="text-sm text-tertiary">SKU {producto.sku}</p>
           </div>
 
           <button
             type="button"
             onClick={onCancelar}
             aria-label="Cerrar modal de ajuste"
-            className="flex h-8 w-8 items-center justify-center rounded-sm border border-[#E2E8F0] text-[#475569] transition hover:bg-[#F8FAFC] hover:text-[#0F172A]"
+            className="flex h-8 w-8 items-center justify-center rounded-sm border border-border-subtle text-tertiary transition hover:bg-hover hover:text-primary"
           >
             <X className="h-4 w-4" aria-hidden="true" />
           </button>
@@ -65,29 +65,29 @@ export default function ModalAjusteStock({
 
         <div
           aria-live="polite"
-          className="grid grid-cols-2 gap-3 rounded-sm border border-[#E2E8F0] bg-[#F8FAFC] p-4"
+          className="grid grid-cols-2 gap-3 rounded-sm border border-border-subtle bg-subtle p-4"
         >
           <div>
-            <span className="block text-xs font-medium text-[#475569]">
+            <span className="block text-xs font-medium text-tertiary">
               Stock actual
             </span>
-            <span className="font-display text-xl font-bold text-[#0F172A] tabular-nums">
+            <span className="font-display text-xl font-bold text-primary tabular-nums">
               {producto.stockActual} uds
             </span>
           </div>
           <div className="text-right">
-            <span className="block text-xs font-medium text-[#475569]">
+            <span className="block text-xs font-medium text-tertiary">
               Stock resultante
             </span>
             <span
               className={`font-display text-xl font-bold tabular-nums ${
                 stockProyectado < 0
-                  ? 'text-[#B91C1C]'
+                  ? 'text-out-text'
                   : stockProyectado === 0
-                    ? 'text-[#B91C1C]'
+                    ? 'text-out-text'
                     : stockProyectado <= producto.stockMinimo
-                      ? 'text-[#92400E]'
-                      : 'text-[#15803D]'
+                      ? 'text-low-text'
+                      : 'text-available-text'
               }`}
             >
               {stockProyectado} uds
@@ -99,9 +99,9 @@ export default function ModalAjusteStock({
           <div className="flex flex-col gap-1.5">
             <label
               htmlFor="ajuste-tipo"
-              className="text-sm font-semibold text-[#0F172A]"
+              className="text-sm font-semibold text-primary"
             >
-              Tipo de movimiento <span className="text-[#B91C1C]" aria-hidden="true">*</span>
+              Tipo de movimiento <span className="text-out-text" aria-hidden="true">*</span>
             </label>
             <select
               id="ajuste-tipo"
@@ -109,7 +109,7 @@ export default function ModalAjusteStock({
               onChange={(e) => {
                 onCambiarCampo('tipo', e.target.value)
               }}
-              className="h-10 rounded-sm border border-[#64748B] bg-white px-3.5 text-sm text-[#0F172A] focus:border-[#2563EB]"
+              className="h-10 rounded-sm border border-border-strong bg-surface px-3.5 text-sm text-primary focus:border-brand-teal"
             >
               <option value="Entrada">Entrada (Compra)</option>
               <option value="Salida">Salida (Venta / Despacho)</option>
@@ -125,8 +125,8 @@ export default function ModalAjusteStock({
                 onClick={() => onCambiarCampo('direccionAjuste', 'sumar')}
                 className={`h-9 rounded-sm border text-sm font-semibold transition ${
                   formulario.direccionAjuste === 'sumar'
-                    ? 'border-[#2563EB] bg-[#DBEAFE] text-[#1E40AF]'
-                    : 'border-[#64748B] bg-white text-[#475569]'
+                    ? 'border-brand-teal bg-brand-teal-soft text-brand-teal'
+                    : 'border-border-strong bg-surface text-tertiary'
                 }`}
               >
                 + Sumar al stock
@@ -136,8 +136,8 @@ export default function ModalAjusteStock({
                 onClick={() => onCambiarCampo('direccionAjuste', 'restar')}
                 className={`h-9 rounded-sm border text-sm font-semibold transition ${
                   formulario.direccionAjuste === 'restar'
-                    ? 'border-[#2563EB] bg-[#DBEAFE] text-[#1E40AF]'
-                    : 'border-[#64748B] bg-white text-[#475569]'
+                    ? 'border-brand-teal bg-brand-teal-soft text-brand-teal'
+                    : 'border-border-strong bg-surface text-tertiary'
                 }`}
               >
                 - Restar al stock
@@ -149,9 +149,9 @@ export default function ModalAjusteStock({
             <div className="flex flex-col gap-1.5">
               <label
                 htmlFor="ajuste-cantidad"
-                className="text-sm font-semibold text-[#0F172A]"
+                className="text-sm font-semibold text-primary"
               >
-                Cantidad <span className="text-[#B91C1C]" aria-hidden="true">*</span>
+                Cantidad <span className="text-out-text" aria-hidden="true">*</span>
               </label>
               <input
                 id="ajuste-cantidad"
@@ -163,13 +163,13 @@ export default function ModalAjusteStock({
                 onChange={(e) => onCambiarCampo('cantidad', e.target.value)}
                 aria-invalid={Boolean(formulario.error)}
                 aria-describedby={formulario.error ? 'ajuste-error' : 'ajuste-ayuda'}
-                className={`h-10 rounded-sm border bg-white px-3.5 text-sm text-[#0F172A] ${
+                className={`h-10 rounded-sm border bg-surface px-3.5 text-sm text-primary ${
                   formulario.error
-                    ? 'border-[#B91C1C] focus:border-[#B91C1C]'
-                    : 'border-[#64748B] focus:border-[#2563EB]'
+                    ? 'border-out-border focus:border-out-border'
+                    : 'border-border-strong focus:border-brand-teal'
                 }`}
               />
-              <span id="ajuste-ayuda" className="text-xs text-[#475569]">
+              <span id="ajuste-ayuda" className="text-xs text-tertiary">
                 Unidades que entran o salen
               </span>
             </div>
@@ -177,7 +177,7 @@ export default function ModalAjusteStock({
             <div className="flex flex-col gap-1.5">
               <label
                 htmlFor="ajuste-responsable"
-                className="text-sm font-semibold text-[#0F172A]"
+                className="text-sm font-semibold text-primary"
               >
                 Responsable
               </label>
@@ -188,7 +188,7 @@ export default function ModalAjusteStock({
                 value={formulario.responsable}
                 onChange={(e) => onCambiarCampo('responsable', e.target.value)}
                 placeholder="Ej. Laura Restrepo"
-                className="h-10 rounded-sm border border-[#64748B] bg-white px-3.5 text-sm text-[#0F172A] focus:border-[#2563EB]"
+                className="h-10 rounded-sm border border-border-strong bg-surface px-3.5 text-sm text-primary focus:border-brand-teal"
               />
             </div>
           </div>
@@ -196,10 +196,10 @@ export default function ModalAjusteStock({
           <div className="flex flex-col gap-1.5">
             <label
               htmlFor="ajuste-nota"
-              className="text-sm font-semibold text-[#0F172A]"
+              className="text-sm font-semibold text-primary"
             >
               Nota / Referencia{' '}
-              <span className="font-normal text-[#475569]">(opcional)</span>
+              <span className="font-normal text-tertiary">(opcional)</span>
             </label>
             <input
               id="ajuste-nota"
@@ -208,7 +208,7 @@ export default function ModalAjusteStock({
               value={formulario.motivo}
               onChange={(e) => onCambiarCampo('motivo', e.target.value)}
               placeholder="Número de factura o motivo del ajuste"
-              className="h-10 rounded-sm border border-[#64748B] bg-white px-3.5 text-sm text-[#0F172A] placeholder:text-[#475569] focus:border-[#2563EB]"
+              className="h-10 rounded-sm border border-border-strong bg-surface px-3.5 text-sm text-primary placeholder:text-tertiary focus:border-brand-teal"
             />
           </div>
 
@@ -216,7 +216,7 @@ export default function ModalAjusteStock({
             <p
               id="ajuste-error"
               role="alert"
-              className="rounded-sm bg-[#FEE2E2] px-3 py-2 text-xs font-semibold text-[#B91C1C]"
+              className="rounded-sm bg-out-bg px-3 py-2 text-xs font-semibold text-out-text"
             >
               {formulario.error}
             </p>
@@ -227,14 +227,14 @@ export default function ModalAjusteStock({
           <button
             type="button"
             onClick={onCancelar}
-            className="h-10 rounded-sm border border-[#64748B] bg-white px-5 text-sm font-semibold text-[#0F172A] transition hover:bg-[#F8FAFC]"
+            className="h-10 rounded-sm border border-border-strong bg-surface px-5 text-sm font-semibold text-primary transition hover:bg-hover"
           >
             Cancelar
           </button>
 
           <button
             type="submit"
-            className="h-10 rounded-sm bg-[#2563EB] px-5 text-sm font-semibold text-white transition hover:bg-[#1D4ED8]"
+            className="h-10 rounded-sm bg-brand-navy px-5 text-sm font-semibold text-white transition hover:bg-brand-navy-hover"
           >
             Confirmar ajuste
           </button>

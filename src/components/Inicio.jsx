@@ -49,40 +49,40 @@ export default function Inicio({
       valor: kpis.totalProductos,
       subtexto: `${kpis.totalUnidades} unidades en bodega`,
       icono: Boxes,
-      estiloIcono: 'bg-[#DBEAFE] text-[#1E40AF]',
-      estiloValor: 'text-[#0F172A]',
+      estiloIcono: 'bg-brand-teal-soft text-brand-teal',
+      estiloValor: 'text-primary',
     },
     {
       etiqueta: 'Disponibles',
       valor: kpis.disponibles,
       subtexto: 'Por encima del mínimo',
       icono: CheckCircle2,
-      estiloIcono: 'bg-[#DCFCE7] text-[#15803D]',
-      estiloValor: 'text-[#15803D]',
+      estiloIcono: 'bg-available-bg text-available-text',
+      estiloValor: 'text-available-text',
     },
     {
       etiqueta: 'Stock bajo',
       valor: kpis.stockBajo,
       subtexto: 'Requieren reposición',
       icono: AlertTriangle,
-      estiloIcono: 'bg-[#FEF3C7] text-[#92400E]',
-      estiloValor: 'text-[#92400E]',
+      estiloIcono: 'bg-low-bg text-low-text',
+      estiloValor: 'text-low-text',
     },
     {
       etiqueta: 'Agotados',
       valor: kpis.agotados,
       subtexto: 'Sin existencias',
       icono: XCircle,
-      estiloIcono: 'bg-[#FEE2E2] text-[#B91C1C]',
-      estiloValor: 'text-[#B91C1C]',
+      estiloIcono: 'bg-out-bg text-out-text',
+      estiloValor: 'text-out-text',
     },
     {
       etiqueta: 'Valor del inventario',
       valor: formatearMonedaCOP(kpis.valorTotal),
       subtexto: 'Valorización total (COP)',
       icono: DollarSign,
-      estiloIcono: 'bg-[#F1F5F9] text-[#0F172A]',
-      estiloValor: 'text-[#0F172A]',
+      estiloIcono: 'bg-subtle text-primary',
+      estiloValor: 'text-primary',
       esMoneda: true,
     },
   ]
@@ -100,7 +100,7 @@ export default function Inicio({
             <button
               type="button"
               onClick={onVolverPortada}
-              className="inline-flex h-10 items-center gap-2 rounded-sm border border-[#64748B] bg-white px-4 text-sm font-semibold text-[#475569] transition hover:bg-[#F8FAFC] hover:text-[#0F172A]"
+              className="inline-flex h-10 items-center gap-2 rounded-sm border border-border-strong bg-surface px-4 text-sm font-semibold text-tertiary transition hover:bg-hover hover:text-primary"
             >
               <ArrowLeft className="h-4 w-4" aria-hidden="true" />
               <span>Volver al inicio</span>
@@ -108,7 +108,7 @@ export default function Inicio({
             <button
               type="button"
               onClick={onRestaurarEjemplo}
-              className="inline-flex h-10 items-center gap-2 rounded-sm border border-[#64748B] bg-white px-4 text-sm font-semibold text-[#475569] transition hover:bg-[#F8FAFC] hover:text-[#0F172A]"
+              className="inline-flex h-10 items-center gap-2 rounded-sm border border-border-strong bg-surface px-4 text-sm font-semibold text-tertiary transition hover:bg-hover hover:text-primary"
             >
               <RotateCcw className="h-4 w-4" aria-hidden="true" />
               <span>Restaurar datos de ejemplo</span>
@@ -116,7 +116,7 @@ export default function Inicio({
             <button
               type="button"
               onClick={onAbrirNuevoProducto}
-              className="inline-flex h-10 items-center gap-2 rounded-sm bg-[#2563EB] px-4 text-sm font-semibold text-white transition hover:bg-[#1D4ED8]"
+              className="inline-flex h-10 items-center gap-2 rounded-sm bg-brand-navy px-4 text-sm font-semibold text-white transition hover:bg-brand-navy-hover"
             >
               <Plus className="h-4 w-4" aria-hidden="true" />
               <span>Nuevo producto</span>
@@ -134,7 +134,7 @@ export default function Inicio({
           return (
             <article
               key={tarjeta.etiqueta}
-              className="flex items-center gap-3.5 rounded-lg border border-[#E2E8F0] bg-white p-4 sm:p-5"
+              className="flex items-center gap-3.5 rounded-lg border border-border-subtle bg-surface p-4 sm:p-5"
             >
               <span
                 className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-md ${tarjeta.estiloIcono}`}
@@ -142,7 +142,7 @@ export default function Inicio({
                 <Icono className="h-5 w-5" aria-hidden="true" />
               </span>
               <div className="min-w-0">
-                <p className="text-xs font-semibold text-[#475569]">
+                <p className="text-xs font-semibold text-tertiary">
                   {tarjeta.etiqueta}
                 </p>
                 <p
@@ -152,7 +152,7 @@ export default function Inicio({
                 >
                   {tarjeta.valor}
                 </p>
-                <p className="truncate text-xs text-[#475569]">
+                <p className="truncate text-xs text-tertiary">
                   {tarjeta.subtexto}
                 </p>
               </div>
@@ -164,10 +164,10 @@ export default function Inicio({
       {totalCriticos > 0 && (
         <div
           role="status"
-          className="flex flex-col items-start justify-between gap-3 rounded-lg border border-[#F59E0B]/30 bg-[#FEF3C7] px-5 py-4 text-[#92400E] sm:flex-row sm:items-center"
+          className="flex flex-col items-start justify-between gap-3 rounded-lg border border-low-border bg-low-bg px-5 py-4 text-low-text sm:flex-row sm:items-center"
         >
           <div className="flex items-center gap-3">
-            <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-sm bg-white/80 text-[#92400E]">
+            <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-sm bg-surface/80 text-low-text">
               <AlertTriangle className="h-4 w-4" aria-hidden="true" />
             </span>
             <p className="text-sm font-medium">
@@ -180,7 +180,7 @@ export default function Inicio({
           <button
             type="button"
             onClick={onIrAlertas}
-            className="h-9 shrink-0 rounded-sm border border-[#92400E] bg-transparent px-4 text-sm font-semibold text-[#92400E] transition hover:bg-white"
+            className="h-9 shrink-0 rounded-sm border border-low-text bg-transparent px-4 text-sm font-semibold text-low-text transition hover:bg-surface"
           >
             Ver productos por reponer
           </button>

@@ -32,7 +32,7 @@ export default function Alertas({
           <button
             type="button"
             onClick={onVolverInicio}
-            className="inline-flex h-10 items-center gap-2 rounded-sm border border-[#64748B] bg-white px-4 text-sm font-semibold text-[#475569] transition hover:bg-[#F8FAFC] hover:text-[#0F172A]"
+            className="inline-flex h-10 items-center gap-2 rounded-sm border border-border-strong bg-surface px-4 text-sm font-semibold text-tertiary transition hover:bg-hover hover:text-primary"
           >
             <ArrowLeft className="h-4 w-4" aria-hidden="true" />
             <span>Volver al inventario</span>
@@ -41,14 +41,14 @@ export default function Alertas({
       />
 
       {productosCriticos.length === 0 ? (
-        <section className="flex flex-col items-center justify-center gap-3 rounded-lg border border-[#BBF7D0] bg-[#DCFCE7]/50 px-6 py-14 text-center">
-          <span className="flex h-12 w-12 items-center justify-center rounded-full bg-[#DCFCE7] text-[#15803D]">
+        <section className="flex flex-col items-center justify-center gap-3 rounded-lg border border-available-border bg-available-bg px-6 py-14 text-center">
+          <span className="flex h-12 w-12 items-center justify-center rounded-full bg-available-bg text-available-text">
             <CheckCircle2 className="h-6 w-6" aria-hidden="true" />
           </span>
-          <h2 className="font-display text-lg font-bold text-[#0F172A]">
+          <h2 className="font-display text-lg font-bold text-primary">
             Todo el inventario está al día
           </h2>
-          <p className="max-w-md text-sm text-[#475569]">
+          <p className="max-w-md text-sm text-tertiary">
             No hay productos agotados ni por debajo del stock mínimo en este momento.
           </p>
         </section>

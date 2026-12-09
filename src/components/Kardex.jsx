@@ -13,26 +13,26 @@ import { formatearFechaKardex } from '../utils/inventario.js'
 
 const ESTILOS_MOVIMIENTO = {
   Entrada: {
-    badge: 'bg-[#DCFCE7] text-[#15803D]',
-    cantidad: 'text-[#15803D]',
+    badge: 'bg-available-bg text-available-text',
+    cantidad: 'text-available-text',
     signo: '+',
     icono: ArrowDownLeft,
   },
   Salida: {
-    badge: 'border border-[#E2E8F0] bg-[#F8FAFC] text-[#0F172A]',
-    cantidad: 'text-[#0F172A]',
+    badge: 'border border-border-subtle bg-subtle text-primary',
+    cantidad: 'text-primary',
     signo: '-',
     icono: ArrowUpRight,
   },
   Merma: {
-    badge: 'bg-[#FEE2E2] text-[#B91C1C]',
-    cantidad: 'text-[#B91C1C]',
+    badge: 'bg-out-bg text-out-text',
+    cantidad: 'text-out-text',
     signo: '-',
     icono: TrendingDown,
   },
   Ajuste: {
-    badge: 'bg-[#DBEAFE] text-[#1E40AF]',
-    cantidad: 'text-[#1E40AF]',
+    badge: 'bg-brand-teal-soft text-brand-teal',
+    cantidad: 'text-brand-teal',
     signo: '',
     icono: SlidersHorizontal,
   },
@@ -73,7 +73,7 @@ export default function Kardex({
           <button
             type="button"
             onClick={onVolverInicio}
-            className="inline-flex h-10 items-center gap-2 rounded-sm border border-[#64748B] bg-white px-4 text-sm font-semibold text-[#475569] transition hover:bg-[#F8FAFC] hover:text-[#0F172A]"
+            className="inline-flex h-10 items-center gap-2 rounded-sm border border-border-strong bg-surface px-4 text-sm font-semibold text-tertiary transition hover:bg-hover hover:text-primary"
           >
             <ArrowLeft className="h-4 w-4" aria-hidden="true" />
             <span>Volver al inventario</span>
@@ -83,18 +83,18 @@ export default function Kardex({
 
       <section
         aria-label="Filtros del historial"
-        className="flex flex-col gap-4 rounded-lg border border-[#E2E8F0] bg-white p-4 sm:flex-row sm:flex-wrap sm:items-end sm:p-5"
+        className="flex flex-col gap-4 rounded-lg border border-border-subtle bg-surface p-4 sm:flex-row sm:flex-wrap sm:items-end sm:p-5"
       >
         <div className="flex flex-1 flex-col gap-2 sm:min-w-[260px] sm:max-w-[360px]">
           <label
             htmlFor="kardex-buscar"
-            className="text-sm font-semibold text-[#0F172A]"
+            className="text-sm font-semibold text-primary"
           >
             Buscar
           </label>
           <div className="relative">
             <Search
-              className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-[#475569]"
+              className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-tertiary"
               aria-hidden="true"
             />
             <input
@@ -103,7 +103,7 @@ export default function Kardex({
               value={busqueda}
               onChange={(e) => onCambiarBusqueda(e.target.value)}
               placeholder="Producto, SKU, responsable o motivo"
-              className="h-10 w-full rounded-sm border border-[#64748B] bg-white pr-4 pl-10 text-sm text-[#0F172A] placeholder:text-[#475569] focus:border-[#2563EB]"
+              className="h-10 w-full rounded-sm border border-border-strong bg-surface pr-4 pl-10 text-sm text-primary placeholder:text-tertiary focus:border-brand-teal"
             />
           </div>
         </div>
@@ -111,7 +111,7 @@ export default function Kardex({
         <div className="flex flex-col gap-2">
           <label
             htmlFor="kardex-fecha"
-            className="text-sm font-semibold text-[#0F172A]"
+            className="text-sm font-semibold text-primary"
           >
             Fecha
           </label>
@@ -120,14 +120,14 @@ export default function Kardex({
             type="date"
             value={fechaFiltro}
             onChange={(e) => onCambiarFecha(e.target.value)}
-            className="h-10 w-full rounded-sm border border-[#64748B] bg-white px-4 text-sm text-[#0F172A] focus:border-[#2563EB] sm:w-[192px]"
+            className="h-10 w-full rounded-sm border border-border-strong bg-surface px-4 text-sm text-primary focus:border-brand-teal sm:w-[192px]"
           />
         </div>
 
         <div className="flex flex-col gap-2">
           <label
             htmlFor="kardex-tipo"
-            className="text-sm font-semibold text-[#0F172A]"
+            className="text-sm font-semibold text-primary"
           >
             Tipo de movimiento
           </label>
@@ -135,7 +135,7 @@ export default function Kardex({
             id="kardex-tipo"
             value={tipoFiltro}
             onChange={(e) => onCambiarTipo(e.target.value)}
-            className="h-10 w-full rounded-sm border border-[#64748B] bg-white px-4 text-sm text-[#0F172A] focus:border-[#2563EB] sm:w-[240px]"
+            className="h-10 w-full rounded-sm border border-border-strong bg-surface px-4 text-sm text-primary focus:border-brand-teal sm:w-[240px]"
           >
             <option value="Todos">Todos</option>
             <option value="Entradas">Entradas</option>
@@ -148,7 +148,7 @@ export default function Kardex({
           <button
             type="button"
             onClick={onLimpiarFiltros}
-            className="inline-flex h-10 items-center gap-1.5 rounded-sm border border-[#64748B] bg-white px-3.5 text-sm font-semibold text-[#475569] transition hover:bg-[#F8FAFC] hover:text-[#0F172A]"
+            className="inline-flex h-10 items-center gap-1.5 rounded-sm border border-border-strong bg-surface px-3.5 text-sm font-semibold text-tertiary transition hover:bg-hover hover:text-primary"
           >
             <RotateCcw className="h-4 w-4" aria-hidden="true" />
             <span>Limpiar filtros</span>
@@ -157,21 +157,21 @@ export default function Kardex({
       </section>
 
       {totalFiltrados === 0 ? (
-        <section className="flex flex-col items-center justify-center gap-3 rounded-lg border border-[#E2E8F0] bg-white px-6 py-14 text-center">
-          <span className="flex h-12 w-12 items-center justify-center rounded-full bg-[#F8FAFC] text-[#475569] ring-1 ring-[#E2E8F0]">
+        <section className="flex flex-col items-center justify-center gap-3 rounded-lg border border-border-subtle bg-surface px-6 py-14 text-center">
+          <span className="flex h-12 w-12 items-center justify-center rounded-full bg-subtle text-tertiary ring-1 ring-border-subtle">
             <ClipboardList className="h-6 w-6" aria-hidden="true" />
           </span>
-          <h2 className="font-display text-lg font-bold text-[#0F172A]">
+          <h2 className="font-display text-lg font-bold text-primary">
             No hay movimientos que coincidan
           </h2>
-          <p className="max-w-md text-sm text-[#475569]">
+          <p className="max-w-md text-sm text-tertiary">
             Ajusta los criterios de búsqueda, fecha o tipo de movimiento para consultar el historial.
           </p>
           {hayFiltros && (
             <button
               type="button"
               onClick={onLimpiarFiltros}
-              className="mt-1 inline-flex h-10 items-center gap-2 rounded-sm border border-[#64748B] bg-white px-4 text-sm font-semibold text-[#475569] transition hover:bg-[#F8FAFC]"
+              className="mt-1 inline-flex h-10 items-center gap-2 rounded-sm border border-border-strong bg-surface px-4 text-sm font-semibold text-tertiary transition hover:bg-hover"
             >
               <RotateCcw className="h-4 w-4" aria-hidden="true" />
               <span>Limpiar filtros</span>
@@ -179,14 +179,14 @@ export default function Kardex({
           )}
         </section>
       ) : (
-        <section className="overflow-hidden rounded-lg border border-[#E2E8F0] bg-white">
+        <section className="overflow-hidden rounded-lg border border-border-subtle bg-surface">
           <div className="overflow-x-auto">
             <table
               aria-label="Historial de movimientos de inventario"
               className="w-full min-w-[900px] border-collapse text-left"
             >
               <thead>
-                <tr className="border-b border-[#E2E8F0] bg-[#F8FAFC] text-xs font-semibold tracking-wide text-[#475569] uppercase">
+                <tr className="border-b border-border-subtle bg-subtle text-xs font-semibold tracking-wide text-tertiary uppercase">
                   <th scope="col" className="px-5 py-3.5">
                     Fecha y hora
                   </th>
@@ -208,7 +208,7 @@ export default function Kardex({
                 </tr>
               </thead>
 
-              <tbody className="divide-y divide-[#E2E8F0] text-sm">
+              <tbody className="divide-y divide-border-subtle text-sm">
                 {movimientosPaginados.map((mov) => {
                   const estilo =
                     ESTILOS_MOVIMIENTO[mov.tipo] || ESTILOS_MOVIMIENTO.Ajuste
@@ -223,16 +223,16 @@ export default function Kardex({
                       : estilo.signo
 
                   return (
-                    <tr key={mov.id} className="transition hover:bg-[#F8FAFC]/80">
-                      <td className="px-5 py-3.5 whitespace-nowrap text-[#475569] tabular-nums">
+                    <tr key={mov.id} className="transition hover:bg-hover">
+                      <td className="px-5 py-3.5 whitespace-nowrap text-tertiary tabular-nums">
                         {formatearFechaKardex(mov.fecha)}
                       </td>
 
                       <td className="px-4 py-3.5">
-                        <p className="font-semibold text-[#0F172A]">
+                        <p className="font-semibold text-primary">
                           {mov.productoNombre}
                         </p>
-                        <p className="text-xs font-medium text-[#475569]">
+                        <p className="text-xs font-medium text-tertiary">
                           {mov.sku}
                         </p>
                       </td>
@@ -254,19 +254,19 @@ export default function Kardex({
                       </td>
 
                       <td className="px-4 py-3.5">
-                        <p className="font-medium text-[#0F172A]">
+                        <p className="font-medium text-primary">
                           {mov.responsable || 'Administrador'}
                         </p>
                         {mov.motivo && (
-                          <p className="text-xs text-[#475569]">{mov.motivo}</p>
+                          <p className="text-xs text-tertiary">{mov.motivo}</p>
                         )}
                       </td>
 
                       <td className="px-5 py-3.5 text-right tabular-nums">
-                        <span className="text-base font-bold text-[#0F172A]">
+                        <span className="text-base font-bold text-primary">
                           {mov.stockNuevo}
                         </span>
-                        <span className="block text-xs text-[#475569]">
+                        <span className="block text-xs text-tertiary">
                           antes: {mov.stockAnterior}
                         </span>
                       </td>
@@ -277,11 +277,11 @@ export default function Kardex({
             </table>
           </div>
 
-          <div className="flex flex-col items-center justify-between gap-3 border-t border-[#E2E8F0] px-5 py-4 sm:flex-row">
-            <p className="text-sm text-[#475569]">
-              Mostrando <span className="font-semibold text-[#0F172A]">{inicioRango}</span>–
-              <span className="font-semibold text-[#0F172A]">{finRango}</span> de{' '}
-              <span className="font-semibold text-[#0F172A]">{totalFiltrados}</span>{' '}
+          <div className="flex flex-col items-center justify-between gap-3 border-t border-border-subtle px-5 py-4 sm:flex-row">
+            <p className="text-sm text-tertiary">
+              Mostrando <span className="font-semibold text-primary">{inicioRango}</span>–
+              <span className="font-semibold text-primary">{finRango}</span> de{' '}
+              <span className="font-semibold text-primary">{totalFiltrados}</span>{' '}
               movimientos
             </p>
 
@@ -290,7 +290,7 @@ export default function Kardex({
                 type="button"
                 disabled={paginaActual <= 1}
                 onClick={() => onCambiarPagina(paginaActual - 1)}
-                className="h-9 rounded-sm border border-[#64748B] bg-white px-3 text-sm font-semibold text-[#475569] transition hover:bg-[#F8FAFC] disabled:cursor-not-allowed disabled:opacity-50"
+                className="h-9 rounded-sm border border-border-strong bg-surface px-3 text-sm font-semibold text-tertiary transition hover:bg-hover disabled:cursor-not-allowed disabled:opacity-50"
               >
                 Anterior
               </button>
@@ -305,8 +305,8 @@ export default function Kardex({
                     onClick={() => onCambiarPagina(numero)}
                     className={`h-9 min-w-[36px] rounded-sm border px-3 text-sm font-semibold transition ${
                       activa
-                        ? 'border-[#2563EB] bg-[#2563EB] text-white'
-                        : 'border-[#64748B] bg-white text-[#475569] hover:bg-[#F8FAFC]'
+                        ? 'border-brand-teal bg-brand-navy text-white'
+                        : 'border-border-strong bg-surface text-tertiary hover:bg-hover'
                     }`}
                   >
                     {numero}
@@ -318,7 +318,7 @@ export default function Kardex({
                 type="button"
                 disabled={paginaActual >= totalPaginas}
                 onClick={() => onCambiarPagina(paginaActual + 1)}
-                className="h-9 rounded-sm border border-[#64748B] bg-white px-3 text-sm font-semibold text-[#475569] transition hover:bg-[#F8FAFC] disabled:cursor-not-allowed disabled:opacity-50"
+                className="h-9 rounded-sm border border-border-strong bg-surface px-3 text-sm font-semibold text-tertiary transition hover:bg-hover disabled:cursor-not-allowed disabled:opacity-50"
               >
                 Siguiente
               </button>

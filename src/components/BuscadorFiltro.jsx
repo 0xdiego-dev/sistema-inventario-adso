@@ -25,19 +25,19 @@ export default function BuscadorFiltro({
   return (
     <section
       aria-label="Búsqueda y filtros"
-      className="flex flex-col justify-between gap-4 rounded-lg border border-[#E2E8F0] bg-white p-4 sm:p-5 xl:flex-row xl:items-end"
+      className="flex flex-col justify-between gap-4 rounded-lg border border-border-subtle bg-surface p-4 sm:p-5 xl:flex-row xl:items-end"
     >
       <div className="flex flex-col gap-4 sm:flex-row sm:items-end">
         <div className="flex flex-col gap-2">
           <label
             htmlFor="buscar-producto"
-            className="text-sm font-semibold text-[#0F172A]"
+            className="text-sm font-semibold text-primary"
           >
             Buscar producto
           </label>
           <div className="relative w-full sm:w-[320px] lg:w-[360px]">
             <Search
-              className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-[#475569]"
+              className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-tertiary"
               aria-hidden="true"
             />
             <input
@@ -46,7 +46,7 @@ export default function BuscadorFiltro({
               value={busqueda}
               onChange={(e) => onCambiarBusqueda(e.target.value)}
               placeholder="Nombre o código SKU"
-              className="h-10 w-full rounded-sm border border-[#64748B] bg-white pr-4 pl-10 text-sm text-[#0F172A] placeholder:text-[#475569] focus:border-[#2563EB]"
+              className="h-10 w-full rounded-sm border border-border-strong bg-surface pr-4 pl-10 text-sm text-primary placeholder:text-tertiary focus:border-brand-teal"
             />
           </div>
         </div>
@@ -54,7 +54,7 @@ export default function BuscadorFiltro({
         <div className="flex flex-col gap-2">
           <label
             htmlFor="filtro-categoria"
-            className="text-sm font-semibold text-[#0F172A]"
+            className="text-sm font-semibold text-primary"
           >
             Categoría
           </label>
@@ -62,7 +62,7 @@ export default function BuscadorFiltro({
             id="filtro-categoria"
             value={categoriaSeleccionada}
             onChange={(e) => onCambiarCategoria(e.target.value)}
-            className="h-10 w-full rounded-sm border border-[#64748B] bg-white px-4 text-sm text-[#0F172A] focus:border-[#2563EB] sm:w-[240px]"
+            className="h-10 w-full rounded-sm border border-border-strong bg-surface px-4 text-sm text-primary focus:border-brand-teal sm:w-[240px]"
           >
             <option value="Todas">Todas las categorías</option>
             {categorias.map((categoria) => (
@@ -76,14 +76,14 @@ export default function BuscadorFiltro({
 
       <div className="flex flex-col gap-2">
         <div className="flex items-center justify-between gap-2">
-          <span id="estado-filtro-label" className="text-sm font-semibold text-[#0F172A]">
+          <span id="estado-filtro-label" className="text-sm font-semibold text-primary">
             Estado
           </span>
           {hayFiltrosActivos && (
             <button
               type="button"
               onClick={onLimpiarFiltros}
-              className="inline-flex items-center gap-1 text-xs font-semibold text-[#2563EB] hover:text-[#1D4ED8] hover:underline"
+              className="inline-flex items-center gap-1 text-xs font-semibold text-brand-teal hover:text-brand-teal-hover hover:underline"
             >
               <RotateCcw className="h-3 w-3" aria-hidden="true" />
               Limpiar filtros
@@ -106,8 +106,8 @@ export default function BuscadorFiltro({
                 onClick={() => onCambiarEstado(chip.id)}
                 className={`h-10 rounded-sm border px-3.5 text-sm font-semibold transition ${
                   presionado
-                    ? 'border-[#2563EB] bg-[#DBEAFE] text-[#1E40AF]'
-                    : 'border-[#64748B] bg-white text-[#475569] hover:bg-[#F8FAFC]'
+                    ? 'border-brand-teal bg-brand-teal-soft text-brand-teal'
+                    : 'border-border-strong bg-surface text-tertiary hover:bg-hover'
                 }`}
               >
                 {chip.etiqueta} ({chip.cantidad})

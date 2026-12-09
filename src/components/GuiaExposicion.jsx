@@ -18,7 +18,7 @@ export default function GuiaExposicion({
           <button
             type="button"
             onClick={() => onCambiarVista('inicio')}
-            className="inline-flex h-10 items-center gap-2 rounded-sm border border-[#64748B] bg-white px-4 text-sm font-semibold text-[#475569] transition hover:bg-[#F8FAFC]"
+            className="inline-flex h-10 items-center gap-2 rounded-sm border border-border-strong bg-surface px-4 text-sm font-semibold text-tertiary transition hover:bg-hover"
           >
             <ArrowLeft className="h-4 w-4" aria-hidden="true" />
             <span>Volver al inventario</span>
@@ -30,47 +30,47 @@ export default function GuiaExposicion({
         aria-label="Resumen para la exposición"
         className="grid grid-cols-1 gap-4 sm:grid-cols-3"
       >
-        <article className="rounded-lg border border-[#E2E8F0] bg-white p-5">
-          <Boxes className="mb-3 h-5 w-5 text-[#2563EB]" aria-hidden="true" />
-          <h2 className="font-display font-bold text-[#0F172A]">
+        <article className="rounded-lg border border-border-subtle bg-surface p-5">
+          <Boxes className="mb-3 h-5 w-5 text-brand-teal" aria-hidden="true" />
+          <h2 className="font-display font-bold text-primary">
             Estado centralizado
           </h2>
-          <p className="mt-1 text-sm text-[#475569]">
+          <p className="mt-1 text-sm text-tertiary">
             App.jsx administra los datos con useState y los comparte mediante
             props.
           </p>
         </article>
-        <article className="rounded-lg border border-[#E2E8F0] bg-white p-5">
+        <article className="rounded-lg border border-border-subtle bg-surface p-5">
           <ClipboardList
-            className="mb-3 h-5 w-5 text-[#2563EB]"
+            className="mb-3 h-5 w-5 text-brand-teal"
             aria-hidden="true"
           />
-          <h2 className="font-display font-bold text-[#0F172A]">
+          <h2 className="font-display font-bold text-primary">
             Sincronización en memoria
           </h2>
-          <p className="mt-1 text-sm text-[#475569]">
+          <p className="mt-1 text-sm text-tertiary">
             {kpis.totalProductos} productos, {kpis.totalUnidades} unidades y{' '}
             {movimientosCount} movimientos se actualizan desde las acciones de
             inventario.
           </p>
         </article>
-        <article className="rounded-lg border border-[#E2E8F0] bg-white p-5">
-          <BookOpen className="mb-3 h-5 w-5 text-[#2563EB]" aria-hidden="true" />
-          <h2 className="font-display font-bold text-[#0F172A]">
+        <article className="rounded-lg border border-border-subtle bg-surface p-5">
+          <BookOpen className="mb-3 h-5 w-5 text-brand-teal" aria-hidden="true" />
+          <h2 className="font-display font-bold text-primary">
             JavaScript y componentes
           </h2>
-          <p className="mt-1 text-sm text-[#475569]">
+          <p className="mt-1 text-sm text-tertiary">
             La interfaz usa componentes React, datos semilla, estilos del
             proyecto e iconos de lucide-react.
           </p>
         </article>
       </section>
 
-      <section className="flex flex-col gap-3 rounded-lg border border-[#E2E8F0] bg-white p-5">
-        <h2 className="font-display text-lg font-bold text-[#0F172A]">
+      <section className="flex flex-col gap-3 rounded-lg border border-border-subtle bg-surface p-5">
+        <h2 className="font-display text-lg font-bold text-primary">
           Flujo de inventario
         </h2>
-        <p className="text-sm text-[#475569]">
+        <p className="text-sm text-tertiary">
           Los productos se pueden crear, editar y eliminar. Los ajustes de
           existencias validan cantidades y registran cada movimiento en el
           Kardex; las alertas se calculan usando stockActual y stockMinimo.
@@ -78,7 +78,7 @@ export default function GuiaExposicion({
         <button
           type="button"
           onClick={onAbrirNuevoProducto}
-          className="inline-flex h-10 w-fit items-center gap-2 rounded-sm bg-[#2563EB] px-4 text-sm font-semibold text-white transition hover:bg-[#1D4ED8]"
+          className="inline-flex h-10 w-fit items-center gap-2 rounded-sm bg-brand-navy px-4 text-sm font-semibold text-white transition hover:bg-brand-navy-hover"
         >
           <Plus className="h-4 w-4" aria-hidden="true" />
           <span>Registrar producto</span>

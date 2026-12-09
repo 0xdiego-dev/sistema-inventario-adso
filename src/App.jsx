@@ -575,7 +575,7 @@ export default function App() {
   }
 
   return (
-    <div className="flex min-h-screen flex-col bg-[#F8FAFC] text-[#0F172A]">
+    <div className="flex min-h-screen flex-col bg-canvas text-primary">
       {/* La portada no muestra el menú ni el pie de las secciones internas. */}
       {vistaActiva !== 'portada' && (
         <Navbar
@@ -591,7 +591,7 @@ export default function App() {
         {notificacion && (
           <div
             role="status"
-            className="flex items-center justify-between gap-3 rounded-md border border-[#BBF7D0] bg-[#DCFCE7] px-4 py-3 text-sm font-medium text-[#15803D]"
+            className="flex items-center justify-between gap-3 rounded-md border border-available-border bg-available-bg px-4 py-3 text-sm font-medium text-available-text"
           >
             <div className="flex items-center gap-2">
               <CheckCircle2 className="h-4 w-4 shrink-0" aria-hidden="true" />
@@ -601,7 +601,7 @@ export default function App() {
               type="button"
               onClick={() => setNotificacion(null)}
               aria-label="Cerrar notificación"
-              className="rounded p-1 text-[#15803D] transition hover:bg-white/60"
+              className="rounded p-1 text-available-text transition hover:bg-surface/60"
             >
               <X className="h-4 w-4" aria-hidden="true" />
             </button>
