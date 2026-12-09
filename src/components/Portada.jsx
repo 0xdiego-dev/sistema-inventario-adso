@@ -29,17 +29,7 @@ const beneficios = [
 ]
 
 /**
- * Portada de bienvenida. App le entrega los indicadores actuales y las acciones
- * para navegar al inventario o a las alertas.
- *
- * @param {{
- *   totalProductos: number,
- *   totalUnidades: number,
- *   alertasCount: number,
- *   movimientosCount: number,
- *   onIrInventario: () => void,
- *   onVerAlertas: () => void
- * }} props
+ * Da la bienvenida y resume el inventario; desde aquí se abre el catálogo o las alertas.
  */
 export default function Portada({
   totalProductos,

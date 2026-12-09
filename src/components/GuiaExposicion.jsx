@@ -1,3 +1,4 @@
+// Guía paso a paso para presentar las pantallas y funciones principales del inventario.
 import { ArrowLeft, BookOpen, Boxes, ClipboardList, Plus } from 'lucide-react'
 import Hero from './Hero.jsx'
 

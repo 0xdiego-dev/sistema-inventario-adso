@@ -1,3 +1,4 @@
+// Productos y movimientos de ejemplo que aparecen al abrir o restaurar el inventario.
 export const CATEGORIAS = [
   'Abrasivos',
   'Eléctricos',

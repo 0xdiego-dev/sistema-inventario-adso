@@ -41,6 +41,7 @@ function crearFormularioProducto(producto = null) {
   }
 }
 
+// Evita guardar productos sin los datos necesarios o con un código ya registrado.
 function validarFormularioProducto(formulario, productos, productoEnEdicion) {
   const errores = {}
   const nombre = formulario.nombre.trim()
@@ -120,6 +121,7 @@ function crearIdUnico(prefijo, elementos) {
   return id
 }
 
+// Deja constancia de cada cambio de existencias en el historial del inventario.
 function crearMovimiento(producto, datos, movimientos) {
   return {
     id: crearIdUnico('mov', movimientos),
@@ -145,27 +147,28 @@ const AJUSTE_INICIAL = {
 }
 
 /**
- * Componente raíz orquestador: dueño exclusivo del estado global con useState y flujo unidireccional por props.
+ * Reúne los productos y movimientos y conecta las acciones de las pantallas
+ * para mantener actualizado el inventario, las alertas y el historial.
  */
 export default function App() {
   const [productos, setProductos] = useState(PRODUCTOS_INICIALES)
   const [movimientos, setMovimientos] = useState(MOVIMIENTOS_INICIALES)
-  // La portada es la entrada inicial; "inicio" conserva el nombre interno del tablero.
+  // La portada abre primero; desde ella se puede entrar al inventario.
   const [vistaActiva, setVistaActiva] = useState('portada')
 
-  // Filtros y paginación de Inicio
+  // Búsqueda, filtros y página actual del catálogo.
   const [busqueda, setBusqueda] = useState('')
   const [categoriaFiltro, setCategoriaFiltro] = useState('Todas')
   const [estadoFiltro, setEstadoFiltro] = useState('Todos')
   const [paginaProductos, setPaginaProductos] = useState(1)
 
-  // Filtros y paginación de Kardex
+  // Búsqueda, filtros y página actual del historial de movimientos.
   const [kardexBusqueda, setKardexBusqueda] = useState('')
   const [kardexFecha, setKardexFecha] = useState('')
   const [kardexTipo, setKardexTipo] = useState('Todos')
   const [paginaKardex, setPaginaKardex] = useState(1)
 
-  // Control de modales y retroalimentación
+  // Ventanas abiertas y avisos que confirman las acciones.
   const [modalFormAbierto, setModalFormAbierto] = useState(false)
   const [productoEnEdicion, setProductoEnEdicion] = useState(null)
   const [formularioProducto, setFormularioProducto] = useState(null)
@@ -185,7 +188,7 @@ export default function App() {
     agotados: kpis.agotados,
   }
 
-  // Filtrado combinado de productos
+  // La lista muestra los productos que coinciden con la búsqueda y los filtros.
   const terminoProducto = busqueda.trim().toLowerCase()
   const productosFiltrados = productos
     .filter((p) => {
@@ -220,7 +223,7 @@ export default function App() {
       estadoFiltro !== 'Todos',
   )
 
-  // Filtrado combinado de Kardex
+  // El historial muestra solo los movimientos que coinciden con la búsqueda y los filtros.
   const terminoKardex = kardexBusqueda.trim().toLowerCase()
   const movimientosFiltrados = movimientos
     .filter((m) => {
@@ -250,7 +253,7 @@ export default function App() {
     paginaKardexSegura * ITEMS_POR_PAGINA,
   )
 
-  // Manejadores de filtros
+  // Al cambiar una búsqueda o un filtro, la lista vuelve a su primera página.
   const handleCambiarBusqueda = (valor) => {
     setBusqueda(valor)
     setPaginaProductos(1)
@@ -280,7 +283,7 @@ export default function App() {
     setPaginaKardex(1)
   }
 
-  // Manejadores de modales y CRUD
+  // Acciones para crear, editar o eliminar productos y actualizar existencias.
   const handleAbrirNuevoProducto = () => {
     setProductoEnEdicion(null)
     setFormularioProducto(crearFormularioProducto())
@@ -305,6 +308,7 @@ export default function App() {
     })
   }
 
+  // Guarda el producto y registra en el historial cualquier cambio de existencias.
   const handleGuardarProducto = () => {
     const errores = validarFormularioProducto(
       formularioProducto,
@@ -457,6 +461,7 @@ export default function App() {
     )
   }
 
+  // Evita retirar más unidades de las disponibles y registra cada cambio en el historial.
   const handleConfirmarAjuste = () => {
     const cantidadNumerica = Number(formularioAjuste.cantidad)
     const esDescuento =
@@ -560,6 +565,7 @@ export default function App() {
     setNotificacion(`Producto "${objetivo.nombre}" eliminado del catálogo.`)
   }
 
+  // Devuelve el catálogo y el historial a sus datos de ejemplo iniciales.
   const handleRestaurarEjemplo = () => {
     setProductos(PRODUCTOS_INICIALES)
     setMovimientos(MOVIMIENTOS_INICIALES)
@@ -570,7 +576,7 @@ export default function App() {
 
   return (
     <div className="flex min-h-screen flex-col bg-[#F8FAFC] text-[#0F172A]">
-      {/* La portada se muestra sin el marco de navegación del sistema. */}
+      {/* La portada no muestra el menú ni el pie de las secciones internas. */}
       {vistaActiva !== 'portada' && (
         <Navbar
           vistaActiva={vistaActiva}
@@ -602,7 +608,7 @@ export default function App() {
           </div>
         )}
 
-        {/* Los datos del resumen se calculan en App y se envían a la portada por props. */}
+        {/* El resumen muestra las cifras actuales de productos, existencias y movimientos. */}
         {vistaActiva === 'portada' && (
           <Portada
             totalProductos={kpis.totalProductos}
@@ -690,7 +696,7 @@ export default function App() {
         )}
       </main>
 
-      {/* El pie de página también pertenece únicamente a las vistas internas. */}
+      {/* El pie aparece en las secciones internas, no en la portada. */}
       {vistaActiva !== 'portada' && (
         <Footer
           totalProductos={kpis.totalProductos}

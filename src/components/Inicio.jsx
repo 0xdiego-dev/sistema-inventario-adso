@@ -14,7 +14,7 @@ import ProductoTabla from './ProductoTabla.jsx'
 import { formatearMonedaCOP } from '../utils/inventario.js'
 
 /**
- * Vista principal del tablero de inventario: KPIs, banner de alertas, filtros y tabla.
+ * Reúne las cifras principales, los avisos y la lista de productos para consultarlos y actualizarlos.
  */
 export default function Inicio({
   kpis,

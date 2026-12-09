@@ -1,7 +1,7 @@
 import { ArrowLeft, Save, X } from 'lucide-react'
 
 /**
- * Formulario modal controlado para crear o editar productos en 3 secciones con validación en línea.
+ * Reúne los datos para crear o editar un producto y avisa qué corregir antes de guardarlo.
  */
 export default function ProductoForm({
   productoEnEdicion,

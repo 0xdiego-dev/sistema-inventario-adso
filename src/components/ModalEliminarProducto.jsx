@@ -1,5 +1,5 @@
 /**
- * Modal de confirmación destructiva (role="alertdialog") para eliminar un producto.
+ * Pide confirmar antes de borrar un producto para evitar eliminarlo por accidente.
  */
 export default function ModalEliminarProducto({
   producto,

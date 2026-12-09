@@ -39,7 +39,7 @@ const ESTILOS_MOVIMIENTO = {
 }
 
 /**
- * Vista de historial cronológico de movimientos (Kardex) con filtros y paginación.
+ * Muestra el historial de entradas, salidas y correcciones de existencias.
  */
 export default function Kardex({
   movimientosPaginados,

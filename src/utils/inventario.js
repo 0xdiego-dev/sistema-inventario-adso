@@ -14,7 +14,7 @@ const MESES_CORTOS = [
 ]
 
 /**
- * Calcula el estado de inventario de un producto según sus existencias y stock mínimo.
+ * Indica si el producto está agotado, necesita reposición o tiene existencias suficientes.
  */
 export function calcularEstadoProducto(producto) {
   const stock = Number(producto.stockActual)
@@ -34,7 +34,7 @@ export function formatearMonedaCOP(valor) {
 }
 
 /**
- * Convierte "YYYY-MM-DD HH:mm" en un texto legible como "26 oct 2026, 09:12".
+ * Muestra cuándo ocurrió un movimiento con una fecha fácil de leer.
  */
 export function formatearFechaKardex(fechaStr) {
   if (!fechaStr || !fechaStr.includes(' ')) return fechaStr || ''
@@ -46,7 +46,7 @@ export function formatearFechaKardex(fechaStr) {
 }
 
 /**
- * Obtiene la fecha y hora actual en formato "YYYY-MM-DD HH:mm" para nuevos registros Kardex.
+ * Guarda la fecha y hora en que se registra una entrada, salida o corrección.
  */
 export function obtenerFechaActualKardex() {
   const ahora = new Date()
@@ -60,7 +60,7 @@ export function obtenerFechaActualKardex() {
 }
 
 /**
- * Calcula los indicadores KPI globales a partir del catálogo actual.
+ * Resume productos, unidades, alertas y valor estimado del inventario.
  */
 export function calcularKpisInventario(productos) {
   return productos.reduce(

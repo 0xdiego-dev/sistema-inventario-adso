@@ -35,7 +35,7 @@ const BADGE_POR_ESTADO = {
 }
 
 /**
- * Tabla principal de productos con valorización en COP, ajuste rápido (-1/+1) y paginación.
+ * Muestra los productos, sus existencias y su valor estimado, con acciones para actualizarlos.
  */
 export default function ProductoTabla({
   productosPaginados,
@@ -273,6 +273,7 @@ export default function ProductoTabla({
         </table>
       </div>
 
+      {/* Facilita recorrer la tabla en pantallas estrechas sin perder el control de desplazamiento. */}
       <div
         ref={bottomScrollRef}
         onScroll={() => sincronizarScroll(bottomScrollRef, tableScrollRef)}

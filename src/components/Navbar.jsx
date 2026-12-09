@@ -8,8 +8,7 @@ import {
 import logoConstructor from '../assets/logo.svg'
 
 /**
- * Navegación interna: el logo regresa a la portada y los enlaces cambian de vista
- * dentro del sistema. Los contadores se reciben desde el estado de App.
+ * Permite cambiar de sección, consultar alertas y movimientos y registrar productos.
  */
 export default function Navbar({
   vistaActiva,

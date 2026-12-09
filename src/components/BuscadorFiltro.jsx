@@ -1,7 +1,7 @@
 import { RotateCcw, Search } from 'lucide-react'
 
 /**
- * Barra de búsqueda en tiempo real, selector de categoría y chips de estado con contadores.
+ * Ayuda a encontrar productos por nombre o código y a filtrar la lista por categoría o disponibilidad.
  */
 export default function BuscadorFiltro({
   busqueda,

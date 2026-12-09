@@ -1,5 +1,6 @@
 @import "tailwindcss";
 
+/* Estilos generales */
 @theme {
   --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
   --font-display: 'Manrope', system-ui, -apple-system, sans-serif;
@@ -37,6 +38,7 @@
   }
 }
 
+/* Nivel de existencias en alertas */
 .alerta-progreso {
   display: block;
   width: 100%;
@@ -73,6 +75,7 @@
   border-radius: 9999px;
 }
 
+/* Portada */
 .portada {
   display: flex;
   flex-direction: column;
@@ -337,6 +340,7 @@
   }
 }
 
+/* Desplazamiento de la tabla */
 .tabla-sin-barra {
   overflow-x: auto;
   scrollbar-width: none;

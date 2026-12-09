@@ -1,7 +1,7 @@
 import { BookOpen, ShieldCheck } from 'lucide-react'
 
 /**
- * Pie institucional del sistema con resumen de sesión y acceso a la guía de exposición.
+ * Muestra cuántos productos y movimientos hay, y permite abrir la guía de presentación.
  */
 export default function Footer({
   totalProductos,

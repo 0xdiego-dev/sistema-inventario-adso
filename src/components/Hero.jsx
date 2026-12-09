@@ -1,5 +1,5 @@
 /**
- * Encabezado contextual reutilizable para las vistas principales del sistema.
+ * Muestra el título y una explicación breve de la pantalla que se está consultando.
  */
 export default function Hero({ titulo, subtitulo, etiqueta, acciones }) {
   return (

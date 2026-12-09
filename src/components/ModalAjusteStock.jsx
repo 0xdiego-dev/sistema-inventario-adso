@@ -1,7 +1,7 @@
 import { X } from 'lucide-react'
 
 /**
- * Modal controlado para registrar entradas, salidas, mermas o ajustes manuales de existencias.
+ * Permite anotar compras, salidas, productos dañados o correcciones de existencias.
  */
 export default function ModalAjusteStock({
   producto,

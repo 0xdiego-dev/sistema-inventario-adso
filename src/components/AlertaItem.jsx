@@ -5,7 +5,7 @@ import {
 } from '../utils/inventario.js'
 
 /**
- * Tarjeta individual de producto en estado crítico (Stock Bajo o Agotado).
+ * Muestra las existencias del producto y permite iniciar su reposición si es necesario.
  */
 export default function AlertaItem({ producto, onAbrirModalAjuste }) {
   const estado = calcularEstadoProducto(producto)

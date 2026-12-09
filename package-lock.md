@@ -1,34 +1,17 @@
-# Documentación del archivo package-lock.json
+# Acerca de `package-lock.json`
 
-## Descripción general
-El archivo `package-lock.json` registra las dependencias y versiones exactas utilizadas en el proyecto `sistema-inventario-adso`. Su función es garantizar que las instalaciones del proyecto mantengan las mismas versiones de los paquetes.
+`package-lock.json` es un archivo que npm mantiene para que el proyecto instale las mismas versiones de sus herramientas en distintos equipos. No hace falta editarlo a mano: npm lo actualiza cuando cambian las dependencias.
 
-## Estructura del archivo
+## Herramientas del proyecto
 
-- **name:** nombre del proyecto.
-- **version:** versión actual del proyecto.
-- **lockfileVersion:** versión del formato del archivo de bloqueo.
-- **requires:** indica si el proyecto requiere dependencias.
-- **packages:** contiene la información de los paquetes instalados.
+- **React:** ayuda a construir las pantallas de la aplicación.
+- **React DOM:** muestra esas pantallas en el navegador.
+- **Lucide React:** ofrece los iconos que aparecen en la interfaz.
+- **Tailwind CSS:** permite aplicar los estilos visuales.
+- **Vite:** inicia la aplicación durante el desarrollo y prepara los archivos para publicarla.
+- **Complemento de React para Vite:** permite que Vite prepare las pantallas hechas con React.
+- **Complemento de Tailwind CSS para Vite:** conecta Tailwind CSS con Vite.
 
-## Dependencias principales
+## Instalar las herramientas
 
-### dependencies
-Contiene las librerías necesarias para el funcionamiento de la aplicación:
-
-- **react:** permite construir interfaces de usuario.
-- **react-dom:** permite mostrar los componentes de React en el navegador.
-- **lucide-react:** proporciona iconos para la interfaz.
-
-### devDependencies
-Contiene las herramientas utilizadas durante el desarrollo:
-
-- **@tailwindcss/vite:** integra Tailwind CSS con Vite.
-- **@vitejs/plugin-react:** permite trabajar con React dentro de Vite.
-- **tailwindcss:** facilita la aplicación de estilos en la interfaz.
-
-## Importancia
-Este archivo permite mantener organizadas las dependencias del proyecto y facilita su instalación en otros equipos, conservando las versiones registradas.
-
-## Comando relacionado
-`npm ci`: instala las dependencias utilizando las versiones registradas en el archivo.
+Para instalar el proyecto por primera vez, ejecuta `npm install`. El comando `npm ci` también instala las versiones guardadas en este archivo y suele usarse en automatizaciones.
